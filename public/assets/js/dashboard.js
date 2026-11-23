@@ -1,43 +1,79 @@
-/* 
+/*
 ========================================================================
    BOOTSTRAP 5 ADMIN TEMPLATE - SPARK ADMIN
-   DASHBOARD CORE JAVASCRIPT MODULE
+   DASHBOARD CORE JAVASCRIPT
    Developed with premium UI/UX standards
+   dashboard.js — Initializes all ApexCharts, KPI metrics, activity feed,
+   and interactive layout components for the main Dashboard page.
 
    Template Name: Spark Admin
-   Version: 1.0 
-   Author: Spark Admin Team 
+   Version: 1.0
+   Author: Spark Admin Team
    Email: hello.sparkadmin@gmail.com
    URL: https://sparkadmin.web.id
 ========================================================================
 */
 
 document.addEventListener('DOMContentLoaded', function () {
+    // Auto initialize Lucide icons if library is loaded
+    if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+    }
+
     // -----------------------------------------------------------------
-    // 1. Mobile Sidebar Toggle & Backdrop Overlay
+    // 1. Mobile Sidebar Toggle & Overlay Interaction
     // -----------------------------------------------------------------
     const sidebar = document.querySelector('.sidebar-wrapper');
     const toggleBtn = document.querySelector('.sidebar-toggle-btn');
     
-    // Create and append backdrop overlay for mobile sidebar
+    // Create and append overlay for mobile sidebar back-drop
     let overlay = document.createElement('div');
     overlay.className = 'sidebar-overlay';
+    overlay.style.position = 'fixed';
+    overlay.style.top = '0';
+    overlay.style.left = '0';
+    overlay.style.width = '100vw';
+    overlay.style.height = '100vh';
+    overlay.style.backgroundColor = 'rgba(5, 28, 18, 0.4)';
+    overlay.style.backdropFilter = 'blur(4px)';
+    overlay.style.zIndex = '1025';
+    overlay.style.display = 'none';
+    overlay.style.transition = 'opacity 0.25s ease';
     document.body.appendChild(overlay);
 
     if (toggleBtn && sidebar) {
         toggleBtn.addEventListener('click', function (e) {
             e.stopPropagation();
             sidebar.classList.toggle('show');
-            overlay.classList.toggle('show', sidebar.classList.contains('show'));
+            if (sidebar.classList.contains('show')) {
+                overlay.style.display = 'block';
+                overlay.style.opacity = '1';
+            } else {
+                overlay.style.opacity = '0';
+                setTimeout(() => { overlay.style.display = 'none'; }, 250);
+            }
         });
 
-        // Close sidebar when clicking on backdrop overlay
+        // Close sidebar when clicking outside or on backdrop overlay
         overlay.addEventListener('click', function () {
             sidebar.classList.remove('show');
-            overlay.classList.remove('show');
+            overlay.style.opacity = '0';
+            setTimeout(() => { overlay.style.display = 'none'; }, 250);
         });
     }
 
+    // Auto-hide sidebar scrollbar when idle, show on active scroll
+    const sidebarScrollContainer = document.querySelector('.sidebar-wrapper .overflow-y-auto');
+    if (sidebarScrollContainer) {
+        let scrollTimeout;
+        sidebarScrollContainer.addEventListener('scroll', function () {
+            sidebarScrollContainer.classList.add('scrolling');
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(function () {
+                sidebarScrollContainer.classList.remove('scrolling');
+            }, 1000);
+        });
+    }
 
     // -----------------------------------------------------------------
     // 2. Revenue Chart (Vertical Bar Chart - Income vs Expenses)

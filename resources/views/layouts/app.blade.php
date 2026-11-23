@@ -29,7 +29,7 @@
          START: Sidebar Component
          Highly polished, dark-green sticky navigation
          ========================================== -->
-  @include('partials.sidebar')
+  @include('partials.sidebar-2')
   {{-- @include('partials.sidebar-2') --}}
   <!-- ==========================================
          END: Sidebar Component
@@ -59,12 +59,16 @@
          ========================================== -->
 
   <!-- Local Third-Party Libraries Script dependencies -->
+  <script data-cfasync="false" src="cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
   <script src="{{ asset('assets/libs/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
   <script src="{{ asset('assets/libs/apexcharts/apexcharts.min.js') }}"></script>
   <script src="{{ asset('assets/libs/flatpickr/flatpickr.min.js') }}"></script>
+  <script src="{{ asset('assets/libs/lucide/lucide.min.js') }}"></script>
 
   <!-- Local dashboard interactions controller -->
+  <script src="{{ asset('assets/js/app-utils.js') }}"></script>
   <script src="{{ asset('assets/js/dashboard.js') }}"></script>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"c86282d4143044b2b3e72c1f3f9b68f9","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 
 </html>
