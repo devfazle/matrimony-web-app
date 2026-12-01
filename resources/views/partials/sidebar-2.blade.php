@@ -35,7 +35,7 @@
                         <div class="collapse " id="menu-apps">
                             <ul class="sidebar-submenu">
                                 <li><a href="{{ route('genders.index') }}" class="sidebar-submenu-link {{ request()->routeIs('genders.*') ? 'active' : '' }}">Gender</a></li>
-                                <li><a href="{{ route('marital-statuses.create') }}" class="sidebar-submenu-link {{ request()->routeIs('maratial-statuses.*') ? 'active' : '' }}">Marital Status</a></li>
+                                <li><a href="{{ route('marital-statuses.index') }}" class="sidebar-submenu-link {{ request()->routeIs('maratial-statuses.*') ? 'active' : '' }}">Marital Status</a></li>
                             </ul>
                         </div>
                     </li>

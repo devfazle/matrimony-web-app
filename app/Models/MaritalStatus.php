@@ -7,4 +7,6 @@ use Illuminate\Database\Eloquent\Model;
 class MaritalStatus extends Model
 {
     protected $fillable = ['name', 'slug', 'status'];
+
+    protected $casts = ['status' => 'boolean'];
 }

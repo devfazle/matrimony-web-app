@@ -1,8 +1,9 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\GenderController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\GenderController;
+use App\Http\Controllers\MaritalStatusController;
 
 // Route::get('/', function () {
 //     return view('welcome');
@@ -21,5 +22,6 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', fn () => view('dashboard'))->name('dashboard');
     Route::resource('genders', GenderController::class);
+    Route::resource('marital-statuses', MaritalStatusController::class);
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
