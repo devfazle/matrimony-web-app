@@ -1,0 +1,126 @@
+erDiagram
+  USER ||--|| PROFILE : has
+  USER ||--o{ USER_SUBSCRIPTION : holds
+  SUBSCRIPTION_PLAN ||--o{ USER_SUBSCRIPTION : defines
+  PROFILE ||--o| FAMILY_DETAILS : has
+  PROFILE ||--o| EDUCATION_CAREER : has
+  PROFILE ||--o| LOCATION : has
+  PROFILE ||--o| PARTNER_PREFERENCES : has
+  PROFILE ||--o{ PHOTOS : uploads
+  PROFILE ||--o{ INTEREST : sends
+  PROFILE ||--o{ MESSAGE : sends
+  PROFILE ||--o{ SUCCESS_STORY : featured_in
+
+  USER {
+    int user_id PK
+    string email
+    string password_hash
+    string phone_number
+    date registration_date
+    string account_status
+  }
+  PROFILE {
+    int profile_id PK
+    int user_id FK
+    string full_name
+    date date_of_birth
+    string gender
+    decimal height
+    string marital_status
+    string religion
+    string caste
+    string mother_tongue
+    string about_me
+    string profile_photo_url
+  }
+  FAMILY_DETAILS {
+    int family_id PK
+    int profile_id FK
+    string father_name
+    string father_occupation
+    string mother_name
+    string mother_occupation
+    int siblings_count
+    string family_type
+    string family_values
+  }
+  EDUCATION_CAREER {
+    int edu_id PK
+    int profile_id FK
+    string highest_education
+    string college_university
+    string occupation
+    string company_name
+    decimal annual_income
+  }
+  LOCATION {
+    int location_id PK
+    int profile_id FK
+    string country
+    string state
+    string city
+    string residency_status
+  }
+  PARTNER_PREFERENCES {
+    int pref_id PK
+    int profile_id FK
+    int age_min
+    int age_max
+    decimal height_min
+    decimal height_max
+    string religion_preference
+    string caste_preference
+    string education_preference
+    string location_preference
+  }
+  PHOTOS {
+    int photo_id PK
+    int profile_id FK
+    string photo_url
+    date upload_date
+    boolean is_verified
+  }
+  INTEREST {
+    int interest_id PK
+    int sender_profile_id FK
+    int receiver_profile_id FK
+    string status
+    date sent_date
+  }
+  MESSAGE {
+    int message_id PK
+    int sender_profile_id FK
+    int receiver_profile_id FK
+    string message_text
+    datetime timestamp
+    boolean is_read
+  }
+  SUBSCRIPTION_PLAN {
+    int plan_id PK
+    string plan_name
+    decimal price
+    int duration_days
+    string features
+  }
+  USER_SUBSCRIPTION {
+    int subscription_id PK
+    int user_id FK
+    int plan_id FK
+    date start_date
+    date end_date
+    string payment_status
+  }
+  SUCCESS_STORY {
+    int story_id PK
+    int profile_id_1 FK
+    int profile_id_2 FK
+    date marriage_date
+    string testimonial
+  }
+  ADMIN {
+    int admin_id PK
+    string name
+    string email
+    string role
+    string permissions
+  }

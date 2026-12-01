@@ -19,7 +19,7 @@
                     
                     <!-- Dashboard -->
                     <li class="sidebar-menu-item">
-                        <a href="index.html" class="sidebar-menu-link active" id="menu-dashboard">
+                        <a href="index.html" class="sidebar-menu-link {{ request()->routeIs('dashboard') ? 'active' : 'collapsed' }}" id="menu-dashboard">
                             <i data-lucide="layout-dashboard"></i>
                             <span>Dashboard</span>
                         </a>
@@ -27,15 +27,15 @@
 
                     <!-- Apps Accordion -->
                     <li class="sidebar-menu-item">
-                        <a href="#menu-apps" class="sidebar-menu-link collapsed" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="menu-apps" id="menu-apps-header">
+                        <a href="#menu-apps" class="sidebar-menu-link {{ request()->routeIs('genders.*') ? 'active' : 'collapsed' }}" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="menu-apps" id="menu-apps-header">
                             <i data-lucide="grid"></i>
-                            <span>Apps</span>
+                            <span>Profile</span>
                             <i class="bi bi-chevron-down dropdown-caret"></i>
                         </a>
                         <div class="collapse " id="menu-apps">
                             <ul class="sidebar-submenu">
-                                <li><a href="apps-calendar.html" class="sidebar-submenu-link ">Calendar</a></li>
-                                <li><a href="apps-chat.html" class="sidebar-submenu-link ">Chat</a></li>
+                                <li><a href="{{ route('genders.index') }}" class="sidebar-submenu-link {{ request()->routeIs('genders.*') ? 'active' : '' }}">Gender</a></li>
+                                <li><a href="{{ route('marital-statuses.create') }}" class="sidebar-submenu-link {{ request()->routeIs('maratial-statuses.*') ? 'active' : '' }}">Marital Status</a></li>
                             </ul>
                         </div>
                     </li>
