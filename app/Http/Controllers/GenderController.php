@@ -13,7 +13,7 @@ class GenderController extends Controller
      */
     public function index()
     {
-        $genders = Gender::latest()->paginate(10);
+        $genders = Gender::with('religion:name')->latest()->paginate(10);
         return view('admin.gender.index-gender', compact('genders'));
     }
 

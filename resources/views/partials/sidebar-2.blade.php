@@ -29,7 +29,7 @@
                     <li class="sidebar-menu-item">
                         <a href="#menu-apps" class="sidebar-menu-link {{ request()->routeIs('genders.*', 'marital-statuses.*', 'religions.*') ? 'active' : 'collapsed' }}" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="menu-apps" id="menu-apps-header">
                             <i data-lucide="grid"></i>
-                            <span>Profile</span>
+                            <span>Master Data</span>
                             <i class="bi bi-chevron-down dropdown-caret"></i>
                         </a>
                         <div class="collapse {{ request()->routeIs('genders.*', 'marital-statuses.*', 'religions.*') ? 'show' : '' }}" id="menu-apps">
