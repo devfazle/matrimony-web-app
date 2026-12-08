@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CasteController;
 use App\Http\Controllers\GenderController;
 use App\Http\Controllers\MaritalStatusController;
+use App\Http\Controllers\MotherTongueController;
 use App\Http\Controllers\ReligionController;
 
 // Route::get('/', function () {
@@ -27,5 +28,6 @@ Route::middleware('auth')->group(function () {
     Route::resource('marital-statuses', MaritalStatusController::class);
     Route::resource('religions', ReligionController::class);
     Route::resource('castes', CasteController::class);
+    Route::resource('mother-tongues', MotherTongueController::class);
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
