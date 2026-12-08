@@ -29,26 +29,26 @@
                 @if (session('success'))
                     <div class="alert alert-success">{{ session('success') }}</div>
                 @endif
-                <form action="{{ route('maritial-statuses.update', $marital_statuses) }}" method="POST">
+                <form action="{{ route('marital-statuses.update', $marital_status) }}" method="POST">
                     @csrf
                     @method('PUT')
                     <!-- Text input -->
                     <div class="mb-3">
-                        <label for="maritalStatusesName" class="form-label-custom">Name</label>
-                        <input type="text" name="name" value="{{ old('name', $marital_statuses->name) }}"
-                            class="form-control-custom" id="maritalStatusesName" placeholder="Enter maritalStatusesName">
+                        <label for="maritalStatusName" class="form-label-custom">Name</label>
+                        <input type="text" name="name" value="{{ old('name', $marital_status->name) }}"
+                            class="form-control-custom" id="maritalStatusName" placeholder="Enter maritalStatusName">
                         @error('name')
                             <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>
                     <!-- Custom dropdown select -->
                     <div class="mb-3">
-                        <label for="genderStatus" class="form-label-custom">Status</label>
-                        <select name="status" class="form-select-custom" id="genderStatus">
+                        <label for="maritalStatusStatus" class="form-label-custom">Status</label>
+                        <select name="status" class="form-select-custom" id="maritalStatusStatus">
                             <option value="" selected disabled @selected(old('status', null) === null)>Choose Marita status status...
                             </option>
-                            <option value="1" @selected(old('status', $marital_statuses->status) == true)>Active</option>
-                            <option value="0" @selected(old('status', $marital_statuses->status) == false)>Inactive</option>
+                            <option value="1" @selected(old('status', $marital_status->status) == true)>Active</option>
+                            <option value="0" @selected(old('status', $marital_status->status) == false)>Inactive</option>
                         </select>
                         @error('status')
                             <span class="text-danger">{{ $message }}</span>

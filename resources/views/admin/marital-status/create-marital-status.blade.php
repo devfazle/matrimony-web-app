@@ -30,10 +30,10 @@
                     @csrf
                     <!-- Text input -->
                     <div class="mb-3">
-                        <label for="genderName" class="form-label-custom">Name</label>
+                        <label for="maritalName" class="form-label-custom">Name</label>
                         <input type="text" name="name" value="{{ old('name') }}"
-                            class="form-control-custom @error('name') is-invalid-custom @enderror" id="genderName"
-                            placeholder="Enter gendername">
+                            class="form-control-custom @error('name') is-invalid-custom @enderror" id="maritalName"
+                            placeholder="Enter maritalname">
                         @error('name')
                             <div class="form-feedback-custom invalid-custom">
                                 <i class="bi bi-exclamation-circle-fill"></i> {{ $message }}
@@ -43,8 +43,8 @@
 
                     <!-- Custom dropdown select -->
                     <div class="mb-3">
-                        <label for="genderStatus" class="form-label-custom">Status</label>
-                        <select name="status" class="form-select-custom" id="genderStatus">
+                        <label for="maritalStatus" class="form-label-custom">Status</label>
+                        <select name="status" class="form-select-custom" id="maritalStatus">
                             <option value="" disabled @selected(old('status') === null)>Choose marital status status...
                             </option>
                             <option value="1" @selected(old('status') === '1')>Active</option>

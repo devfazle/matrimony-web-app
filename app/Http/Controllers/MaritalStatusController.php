@@ -36,9 +36,14 @@ class MaritalStatusController extends Controller
             ->with('success', 'Created successfully.');
     }
 
-    public function edit(MaritalStatus $maritalStatus)
+    public function show(MaritalStatus $marital_status)
     {
-        return view('marital-statuses.edit', compact('maritalStatus'));
+        return view('admin.marital-status.view-marital-status', compact('marital_status'));
+    }
+
+    public function edit(MaritalStatus $marital_status)
+    {
+        return view('admin.marital-status.edit-marital-status', compact('marital_status'));
     }
 
     public function update(Request $request, MaritalStatus $maritalStatus)

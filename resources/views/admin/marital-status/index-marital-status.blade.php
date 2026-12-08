@@ -56,7 +56,7 @@
                     <i class="bi bi-file-earmark-arrow-down"></i> Export
                 </button>
                 <a href="{{ route('marital-statuses.create') }}" class="btn-custom btn-custom-secondary" type="button">Create
-                    Gender</a>
+                    Marital Status</a>
             </div>
         </div>
 
@@ -90,7 +90,7 @@
                                         title="Edit row"><i class="bi bi-pencil"></i></a>
                                     {{-- <a href="#" class="table-btn-action delete" title="Delete row"><i
                                             class="bi bi-trash"></i></a> --}}
-                                    <form action="{{ route('marital-statuses.destroy', $marital_statuses) }}" method="POST" class="inline">
+                                    <form action="{{ route('marital-statuses.destroy', $marital_status) }}" method="POST" class="inline">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="table-btn-action delete"
