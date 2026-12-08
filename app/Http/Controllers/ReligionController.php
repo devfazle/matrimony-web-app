@@ -66,7 +66,7 @@ class ReligionController extends Controller
     {
         $religion->delete();
 
-        return redirect()->route('religiones.index')
+        return redirect()->route('religions.index')
             ->with('success', 'Deleted successfully.');
     }
 }
