@@ -27,15 +27,16 @@
 
                     <!-- Apps Accordion -->
                     <li class="sidebar-menu-item">
-                        <a href="#menu-apps" class="sidebar-menu-link {{ request()->routeIs('genders.*', 'marital-statuses.*') ? 'active' : 'collapsed' }}" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="menu-apps" id="menu-apps-header">
+                        <a href="#menu-apps" class="sidebar-menu-link {{ request()->routeIs('genders.*', 'marital-statuses.*', 'religions.*') ? 'active' : 'collapsed' }}" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="menu-apps" id="menu-apps-header">
                             <i data-lucide="grid"></i>
                             <span>Profile</span>
                             <i class="bi bi-chevron-down dropdown-caret"></i>
                         </a>
-                        <div class="collapse {{ request()->routeIs('genders.*', 'marital-statuses.*') ? 'show' : '' }}" id="menu-apps">
+                        <div class="collapse {{ request()->routeIs('genders.*', 'marital-statuses.*', 'religions.*') ? 'show' : '' }}" id="menu-apps">
                             <ul class="sidebar-submenu">
                                 <li><a href="{{ route('genders.index') }}" class="sidebar-submenu-link {{ request()->routeIs('genders.*') ? 'active' : '' }}">Gender</a></li>
                                 <li><a href="{{ route('marital-statuses.index') }}" class="sidebar-submenu-link {{ request()->routeIs('marital-statuses.*') ? 'active' : '' }}">Marital Status</a></li>
+                                <li><a href="{{ route('religions.index') }}" class="sidebar-submenu-link {{ request()->routeIs('religions.*') ? 'active' : '' }}">Religion</a></li>
                             </ul>
                         </div>
                     </li>
