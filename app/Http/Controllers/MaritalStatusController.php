@@ -11,7 +11,6 @@ class MaritalStatusController extends Controller
     public function index()
     {
         $marital_statuses = MaritalStatus::latest()->paginate(10);
-        // print_r($marital_statuses);
         return view('admin.marital-status.index-marital-status', compact('marital_statuses'));
     }
 
@@ -32,7 +31,7 @@ class MaritalStatusController extends Controller
             'status' => $request->boolean('status'),
         ]);
 
-        return redirect()->route('admin.marital-status.create-marital-status')
+        return redirect()->route('marital-statuses.index')
             ->with('success', 'Created successfully.');
     }
 

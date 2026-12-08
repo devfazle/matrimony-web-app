@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\GenderController;
 use App\Http\Controllers\MaritalStatusController;
+use App\Http\Controllers\ReligionController;
 
 // Route::get('/', function () {
 //     return view('welcome');
@@ -23,5 +24,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', fn () => view('dashboard'))->name('dashboard');
     Route::resource('genders', GenderController::class);
     Route::resource('marital-statuses', MaritalStatusController::class);
+    Route::resource('religions', ReligionController::class);
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
