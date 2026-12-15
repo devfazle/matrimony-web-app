@@ -109,6 +109,7 @@ CREATE TABLE SUBSCRIPTION_PLAN (
     plan_id INT PRIMARY KEY AUTO_INCREMENT,
     plan_name VARCHAR(50) NOT NULL,
     price DECIMAL(10,2) NOT NULL,
+    connect INT NOT NULL,
     duration_days INT NOT NULL,
     features TEXT
 );

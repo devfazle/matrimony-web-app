@@ -7,6 +7,7 @@ use App\Http\Controllers\GenderController;
 use App\Http\Controllers\MaritalStatusController;
 use App\Http\Controllers\MotherTongueController;
 use App\Http\Controllers\ReligionController;
+use App\Http\Controllers\SubscriptionPlanController;
 
 // Route::get('/', function () {
 //     return view('welcome');
@@ -29,5 +30,6 @@ Route::middleware('auth')->group(function () {
     Route::resource('religions', ReligionController::class);
     Route::resource('castes', CasteController::class);
     Route::resource('mother-tongues', MotherTongueController::class);
+    Route::resource('subscription-plans', SubscriptionPlanController::class);
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
