@@ -55,43 +55,45 @@
                 <button class="btn-table-action" type="button">
                     <i class="bi bi-file-earmark-arrow-down"></i> Export
                 </button>
-                <a href="{{ route('religions.create') }}" class="btn-custom btn-custom-secondary" type="button">Create
+                <a href="{{ route('subscription-plans.create') }}" class="btn-custom btn-custom-secondary" type="button">Create
                     Religion</a>
             </div>
         </div>
 
-        @if (!empty($religions))
+        @if (!empty($subscriptionPlans))
             <!-- Responsive Table Wrapper -->
             <div class="table-responsive">
                 <table class="table-custom">
                     <thead>
                         <tr>
                             <th>Sl</th>
-                            <th>Name</th>
-                            <th>Slug</th>
-                            <th>Status</th>
+                            <th>Plan Name</th>
+                            <th>Connect</th>
+                            <th>Price</th>
+                            <th>Duration</th>
+                            <th>Features</th>
                             <th class="text-center">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
                         <!-- Row 1 -->
-                        @foreach ($religions as $religion)
+                        @foreach ($subscriptionPlans as $subscriptionPlan)
                             <tr>
                                 <td>{{ $loop->iteration }}</td>
-                                <td>{{ $religion->name }}</td>
-                                <td>{{ $religion->slug }}</td>
-                                <td><span
-                                        class="badge-table {{ $religion->status ? 'success' : 'failed' }}">{{ $religion->status ? 'Active' : 'Inactive' }}</span>
-                                </td>
+                                <td>{{ $subscriptionPlan->plan_name }}</td>
+                                <td>{{ $subscriptionPlan->connect }}</td>
+                                <td>{{ $subscriptionPlan->price }}</td>
+                                <td>{{ $subscriptionPlan->duration_days }}</td>
+                                <td>{{ $subscriptionPlan->features }}</td>
                                 <td>
                                     <div class="d-flex justify-content-center gap-1">
-                                        <a href="{{ route('religions.show', $religion) }}" class="table-btn-action"
+                                        <a href="{{ route('subscription-plans.show', $subscriptionPlan) }}" class="table-btn-action"
                                             title="View details"><i class="bi bi-eye"></i></a>
-                                        <a href="{{ route('religions.edit', $religion) }}" class="table-btn-action"
+                                        <a href="{{ route('subscription-plans.edit', $subscriptionPlan) }}" class="table-btn-action"
                                             title="Edit row"><i class="bi bi-pencil"></i></a>
                                         {{-- <a href="#" class="table-btn-action delete" title="Delete row"><i
                                             class="bi bi-trash"></i></a> --}}
-                                        <form action="{{ route('religions.destroy', $religion) }}" method="POST"
+                                        <form action="{{ route('subscription-plans.destroy', $subscriptionPlan) }}" method="POST"
                                             class="inline">
                                             @csrf
                                             @method('DELETE')
@@ -114,22 +116,22 @@
             <div class="table-footer-control">
 
                 <span class="table-pagination-info">
-                    Showing {{ $religions->firstItem() ?? 0 }}
-                    to {{ $religions->lastItem() ?? 0 }}
-                    of {{ $religions->total() }} entries
+                    Showing {{ $subscriptionPlans->firstItem() ?? 0 }}
+                    to {{ $subscriptionPlans->lastItem() ?? 0 }}
+                    of {{ $subscriptionPlans->total() }} entries
                 </span>
 
                 <nav aria-label="Page navigation">
                     <ul class="pagination mb-0 gap-1">
 
                         {{-- Previous Page --}}
-                        <li class="page-item {{ $religions->onFirstPage() ? 'disabled' : '' }}">
-                            @if ($religions->onFirstPage())
+                        <li class="page-item {{ $subscriptionPlans->onFirstPage() ? 'disabled' : '' }}">
+                            @if ($subscriptionPlans->onFirstPage())
                                 <span class="page-link border-0">
                                     <i class="bi bi-chevron-left"></i>
                                 </span>
                             @else
-                                <a class="page-link border-0" href="{{ $religions->previousPageUrl() }}"
+                                <a class="page-link border-0" href="{{ $subscriptionPlans->previousPageUrl() }}"
                                     aria-label="Previous page">
                                     <i class="bi bi-chevron-left"></i>
                                 </a>
@@ -137,19 +139,19 @@
                         </li>
 
                         {{-- Page Numbers --}}
-                        @for ($page = 1; $page <= $religions->lastPage(); $page++)
-                            <li class="page-item {{ $religions->currentPage() == $page ? 'active' : '' }}">
-                                <a class="page-link border-0" href="{{ $religions->url($page) }}"
-                                    aria-current="{{ $religions->currentPage() == $page ? 'page' : 'false' }}">
+                        @for ($page = 1; $page <= $subscriptionPlans->lastPage(); $page++)
+                            <li class="page-item {{ $subscriptionPlans->currentPage() == $page ? 'active' : '' }}">
+                                <a class="page-link border-0" href="{{ $subscriptionPlans->url($page) }}"
+                                    aria-current="{{ $subscriptionPlans->currentPage() == $page ? 'page' : 'false' }}">
                                     {{ $page }}
                                 </a>
                             </li>
                         @endfor
 
                         {{-- Next Page --}}
-                        <li class="page-item {{ $religions->hasMorePages() ? '' : 'disabled' }}">
-                            @if ($religions->hasMorePages())
-                                <a class="page-link border-0" href="{{ $religions->nextPageUrl() }}"
+                        <li class="page-item {{ $subscriptionPlans->hasMorePages() ? '' : 'disabled' }}">
+                            @if ($subscriptionPlans->hasMorePages())
+                                <a class="page-link border-0" href="{{ $subscriptionPlans->nextPageUrl() }}"
                                     aria-label="Next page">
                                     <i class="bi bi-chevron-right"></i>
                                 </a>
