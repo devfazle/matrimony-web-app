@@ -29,4 +29,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function userSubscriptions()
+    {
+        return $this->hasMany(UserSubscription::class, 'plan_id', 'plan');
+    }
 }

@@ -118,6 +118,7 @@ CREATE TABLE USER_SUBSCRIPTION (
     subscription_id INT PRIMARY KEY AUTO_INCREMENT,
     user_id INT NOT NULL,
     plan_id INT NOT NULL,
+    connect_balance INT NOT NULL,
     start_date DATE NOT NULL,
     end_date DATE NOT NULL,
     payment_status VARCHAR(20) DEFAULT 'pending',

@@ -13,4 +13,9 @@ class SubscriptionPlan extends Model
         'duration_days',
         'features',
     ];
+
+    public function userSubscriptions()
+    {
+        return $this->hasMany(UserSubscription::class, 'plan_id', 'id');
+    }
 }

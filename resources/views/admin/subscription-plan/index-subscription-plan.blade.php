@@ -56,7 +56,7 @@
                     <i class="bi bi-file-earmark-arrow-down"></i> Export
                 </button>
                 <a href="{{ route('subscription-plans.create') }}" class="btn-custom btn-custom-secondary" type="button">Create
-                    Religion</a>
+                    Subscription Plan</a>
             </div>
         </div>
 
