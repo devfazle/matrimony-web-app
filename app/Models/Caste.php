@@ -31,4 +31,9 @@ class Caste extends Model
     {
         return $this->hasMany(PartnerPreference::class);
     }
+
+    public function profiles(): HasMany
+    {
+        return $this->hasMany(Profile::class);
+    }
 }

@@ -11,14 +11,14 @@ class Profile extends Model
 {
     protected $fillable = [
         'user_id',
+        'gender_id',
+        'marital_status_id',
+        'religion_id',
+        'caste_id',
+        'mother_tongue_id',
         'full_name',
         'date_of_birth',
-        'gender',
         'height',
-        'marital_status',
-        'religion',
-        'caste',
-        'mother_tongue',
         'country',
         'division',
         'district',
@@ -47,6 +47,31 @@ class Profile extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function gender(): BelongsTo
+    {
+        return $this->belongsTo(Gender::class);
+    }
+
+    public function maritalStatus(): BelongsTo
+    {
+        return $this->belongsTo(MaritalStatus::class);
+    }
+
+    public function religion(): BelongsTo
+    {
+        return $this->belongsTo(Religion::class);
+    }
+
+    public function caste(): BelongsTo
+    {
+        return $this->belongsTo(Caste::class);
+    }
+
+    public function motherTongue(): BelongsTo
+    {
+        return $this->belongsTo(MotherTongue::class);
     }
 
     public function photos(): HasMany
