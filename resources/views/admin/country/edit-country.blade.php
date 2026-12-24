@@ -54,8 +54,9 @@
                             <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>
-                    <div class="mb-3">
+                    <div class="mb-3 d-flex gap-2">
                         <button type="submit" class="btn-custom btn-custom-primary">Save</button>
+                        <a href="{{ route('countries.index') }}" class="btn-custom btn-custom-secondary" type="button">Go Back</a>
                     </div>
                 </form>
             </div>
