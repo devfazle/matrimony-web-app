@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CasteController;
+use App\Http\Controllers\CountryController;
 use App\Http\Controllers\GenderController;
 use App\Http\Controllers\MaritalStatusController;
 use App\Http\Controllers\MotherTongueController;
@@ -31,5 +32,6 @@ Route::middleware('auth')->group(function () {
     Route::resource('castes', CasteController::class);
     Route::resource('mother-tongues', MotherTongueController::class);
     Route::resource('subscription-plans', SubscriptionPlanController::class);
+    Route::resource('countries', CountryController::class);
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
