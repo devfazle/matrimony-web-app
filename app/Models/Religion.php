@@ -15,4 +15,9 @@ class Religion extends Model
     {
         return $this->hasMany(Caste::class);
     }
+
+    public function partnerPreferences(): HasMany
+    {
+        return $this->hasMany(PartnerPreference::class);
+    }
 }

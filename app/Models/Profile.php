@@ -76,4 +76,9 @@ class Profile extends Model
     {
         return $this->hasOne(FamilyDetail::class);
     }
+
+    public function partnerPreference(): HasOne
+    {
+        return $this->hasOne(PartnerPreference::class);
+    }
 }
