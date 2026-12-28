@@ -6,7 +6,7 @@
         <!-- Brand Logo / Identity -->
         <a href="index.html" class="sidebar-brand">
             <i class="bi bi-asterisk"></i>
-            <span>Spark Admin</span>
+            <span>Cat Matrimony</span>
             <span class="sidebar-brand-badge">PRO</span>
         </a>
         
@@ -279,7 +279,7 @@
         <div class="sidebar-profile">
             <img src="assets/images/avatar.png" alt="Administrator" class="sidebar-profile-img" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&amp;w=256&amp;auto=format&amp;fit=crop'">
             <div class="sidebar-profile-info">
-                <div class="sidebar-profile-name">Administrator</div>
+                <div class="sidebar-profile-name">{{ auth()->user()->name }}</div>
                 <div class="sidebar-profile-email"><a href="cdn-cgi/l/email-protection.html" class="__cf_email__" data-cfemail="f8999c959196b89d95999194d69b9795">[email&#160;protected]</a></div>
             </div>
         </div>
