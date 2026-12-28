@@ -60,7 +60,7 @@
             </div>
         </div>
 
-        @if (!empty($countries))
+        @if ($countries->isNotEmpty())
             <!-- Responsive Table Wrapper -->
             <div class="table-responsive">
                 <table class="table-custom">
@@ -108,7 +108,6 @@
                     </tbody>
                 </table>
             </div>
-
 
             <!-- Footer Controls / Pagination -->
             <div class="table-footer-control">
