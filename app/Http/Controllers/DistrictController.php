@@ -4,62 +4,69 @@ namespace App\Http\Controllers;
 
 use App\Models\District;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class DistrictController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        $districts = District::latest()->paginate(10);
+        return view('admin.district.index-district', compact('districts'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        return view('admin.district.create-district');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'name' => 'required|string|max:255|unique:districts,name',
+        ]);
+
+        District::create([
+            'name'   => $request->name,
+            'slug'   => Str::slug($request->name),
+            'status' => $request->boolean('status'),
+        ]);
+
+        return redirect()->route('districts.index')
+            ->with('success', 'Created successfully.');
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(District $district)
     {
-        //
+        return view('admin.district.view-district', compact('district'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(District $district)
     {
-        //
+        // print_r($district);
+        return view('admin.district.edit-district', compact('district'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, District $district)
     {
-        //
+        $request->validate([
+            'name' => 'required|string|max:255|unique:districts,name,' . $district->id,
+        ]);
+
+        $district->update([
+            'name'   => $request->name,
+            'slug'   => Str::slug($request->name),
+            'status' => $request->boolean('status'),
+        ]);
+
+        return redirect()->route('districts.index')
+            ->with('success', 'Updated successfully.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(District $district)
     {
-        //
+        $district->delete();
+
+        return redirect()->route('districts.index')
+            ->with('success', 'Deleted successfully.');
     }
 }
