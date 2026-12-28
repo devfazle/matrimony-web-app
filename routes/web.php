@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CasteController;
 use App\Http\Controllers\CountryController;
 use App\Http\Controllers\DistrictController;
+use App\Http\Controllers\DivisionController;
 use App\Http\Controllers\GenderController;
 use App\Http\Controllers\MaritalStatusController;
 use App\Http\Controllers\MotherTongueController;
@@ -35,5 +36,6 @@ Route::middleware('auth')->group(function () {
     Route::resource('subscription-plans', SubscriptionPlanController::class);
     Route::resource('countries', CountryController::class);
     Route::resource('districts', DistrictController::class);
+    Route::resource('divisions', DivisionController::class);
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });

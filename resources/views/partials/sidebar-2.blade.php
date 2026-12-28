@@ -27,12 +27,12 @@
 
                     <!-- Apps Accordion -->
                     <li class="sidebar-menu-item">
-                        <a href="#menu-apps" class="sidebar-menu-link {{ request()->routeIs('genders.*', 'marital-statuses.*', 'religions.*', 'castes.*', 'mother-tongues.*', 'subscription-plans.*', 'countries.*', 'districts.*') ? 'active' : 'collapsed' }}" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="menu-apps" id="menu-apps-header">
+                        <a href="#menu-apps" class="sidebar-menu-link {{ request()->routeIs('genders.*', 'marital-statuses.*', 'religions.*', 'castes.*', 'mother-tongues.*', 'subscription-plans.*', 'countries.*', 'districts.*', 'divisions.*') ? 'active' : 'collapsed' }}" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="menu-apps" id="menu-apps-header">
                             <i data-lucide="grid"></i>
                             <span>Master Data</span>
                             <i class="bi bi-chevron-down dropdown-caret"></i>
                         </a>
-                        <div class="collapse {{ request()->routeIs('genders.*', 'marital-statuses.*', 'religions.*', 'castes.*', 'mother-tongues.*', 'subscription-plans.*', 'countries.*', 'districts.*') ? 'show' : '' }}" id="menu-apps">
+                        <div class="collapse {{ request()->routeIs('genders.*', 'marital-statuses.*', 'religions.*', 'castes.*', 'mother-tongues.*', 'subscription-plans.*', 'countries.*', 'districts.*', 'divisions.*') ? 'show' : '' }}" id="menu-apps">
                             <ul class="sidebar-submenu">
                                 <li><a href="{{ route('genders.index') }}" class="sidebar-submenu-link {{ request()->routeIs('genders.*') ? 'active' : '' }}">Gender</a></li>
                                 <li><a href="{{ route('marital-statuses.index') }}" class="sidebar-submenu-link {{ request()->routeIs('marital-statuses.*') ? 'active' : '' }}">Marital Status</a></li>
@@ -42,6 +42,7 @@
                                 <li><a href="{{ route('subscription-plans.index') }}" class="sidebar-submenu-link {{ request()->routeIs('subscription-plans.*') ? 'active' : '' }}">Subscription Plan</a></li>
                                 <li><a href="{{ route('countries.index') }}" class="sidebar-submenu-link {{ request()->routeIs('countries.*') ? 'active' : '' }}">Country</a></li>
                                 <li><a href="{{ route('districts.index') }}" class="sidebar-submenu-link {{ request()->routeIs('districts.*') ? 'active' : '' }}">District</a></li>
+                                <li><a href="{{ route('divisions.index') }}" class="sidebar-submenu-link {{ request()->routeIs('divisions.*') ? 'active' : '' }}">Division</a></li>
                             </ul>
                         </div>
                     </li>
