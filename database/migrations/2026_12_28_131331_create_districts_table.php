@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('districts', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('division_id')
+                ->constrained('divisions')
+                ->restrictOnDelete();
             $table->string('name', 50)->unique();
             $table->string('slug', 50)->unique();
             $table->boolean('status')->default(true);

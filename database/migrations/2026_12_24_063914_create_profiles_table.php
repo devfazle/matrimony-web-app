@@ -37,12 +37,21 @@ return new class extends Migration
                 ->nullable()
                 ->constrained('mother_tongues')
                 ->nullOnDelete();
+            $table->foreignId('country_id')
+                ->nullable()
+                ->constrained('countries')
+                ->nullOnDelete();
+            $table->foreignId('division_id')
+                ->nullable()
+                ->constrained('divisions')
+                ->nullOnDelete();
+            $table->foreignId('district_id')
+                ->nullable()
+                ->constrained('districts')
+                ->nullOnDelete();
             $table->decimal('height', 5, 2)->nullable();
             $table->string('full_name')->nullable();
             $table->date('date_of_birth')->nullable();
-            $table->string('country', 100)->nullable();
-            $table->string('division', 100)->nullable();
-            $table->string('district', 100)->nullable();
             $table->string('upazila_or_thana', 100)->nullable();
             $table->string('postal_code', 100)->nullable();
             $table->string('present_address')->nullable();

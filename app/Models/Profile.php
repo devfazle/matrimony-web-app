@@ -106,4 +106,20 @@ class Profile extends Model
     {
         return $this->hasOne(PartnerPreference::class);
     }
+
+    // Profile belongs to one country
+    public function country()
+    {
+        return $this->belongsTo(Country::class, 'country_id');
+    }
+
+    public function division()
+    {
+        return $this->belongsTo(Division::class);
+    }
+
+    public function district()
+    {
+        return $this->belongsTo(District::class);
+    }
 }
