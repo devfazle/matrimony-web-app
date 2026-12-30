@@ -23,9 +23,9 @@ return new class extends Migration
                 ->constrained('religions')
                 ->nullOnDelete();
 
-            $table->foreignId('caste_id')
+            $table->foreignId('sect_id')
                 ->nullable()
-                ->constrained('castes')
+                ->constrained('sects')
                 ->nullOnDelete();
 
             $table->unsignedTinyInteger('age_min')->nullable();

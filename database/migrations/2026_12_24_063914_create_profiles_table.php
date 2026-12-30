@@ -29,9 +29,9 @@ return new class extends Migration
                 ->nullable()
                 ->constrained('religions')
                 ->nullOnDelete();
-            $table->foreignId('caste_id')
+            $table->foreignId('sect_id')
                 ->nullable()
-                ->constrained('castes')
+                ->constrained('sects')
                 ->nullOnDelete();
             $table->foreignId('mother_tongue_id')
                 ->nullable()
