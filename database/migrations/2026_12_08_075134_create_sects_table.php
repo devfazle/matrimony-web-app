@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('castes', function (Blueprint $table) {
+        Schema::create('sects', function (Blueprint $table) {
             $table->id();
 
             $table->foreignId('religion_id')

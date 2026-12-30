@@ -55,11 +55,11 @@
                 <button class="btn-table-action" type="button">
                     <i class="bi bi-file-earmark-arrow-down"></i> Export
                 </button>
-                <a href="{{ route('castes.create') }}" class="btn-custom btn-custom-secondary" type="button">Create
-                    Caste</a>
+                <a href="{{ route('sects.create') }}" class="btn-custom btn-custom-secondary" type="button">Create
+                    Sect</a>
             </div>
         </div>
-        @if ($castes->isNotEmpty())
+        @if ($sects->isNotEmpty())
             <!-- Responsive Table Wrapper -->
             <div class="table-responsive">
                 <table class="table-custom">
@@ -75,24 +75,24 @@
                     </thead>
                     <tbody>
                         <!-- Row 1 -->
-                        @foreach ($castes as $caste)
+                        @foreach ($sects as $sect)
                             <tr>
                                 <td>{{ $loop->iteration }}</td>
-                                <td>{{ $caste->name }}</td>
-                                <td>{{ $caste->religion->name }}</td>
-                                <td>{{ $caste->slug }}</td>
+                                <td>{{ $sect->name }}</td>
+                                <td>{{ $sect->religion->name }}</td>
+                                <td>{{ $sect->slug }}</td>
                                 <td><span
-                                        class="badge-table {{ $caste->status ? 'success' : 'failed' }}">{{ $caste->status ? 'Active' : 'Inactive' }}</span>
+                                        class="badge-table {{ $sect->status ? 'success' : 'failed' }}">{{ $sect->status ? 'Active' : 'Inactive' }}</span>
                                 </td>
                                 <td>
                                     <div class="d-flex justify-content-center gap-1">
-                                        <a href="{{ route('castes.show', $caste) }}" class="table-btn-action"
+                                        <a href="{{ route('sects.show', $sect) }}" class="table-btn-action"
                                             title="View details"><i class="bi bi-eye"></i></a>
-                                        <a href="{{ route('castes.edit', $caste) }}" class="table-btn-action"
+                                        <a href="{{ route('sects.edit', $sect) }}" class="table-btn-action"
                                             title="Edit row"><i class="bi bi-pencil"></i></a>
                                         {{-- <a href="#" class="table-btn-action delete" title="Delete row"><i
                                             class="bi bi-trash"></i></a> --}}
-                                        <form action="{{ route('castes.destroy', $caste) }}" method="POST"
+                                        <form action="{{ route('sects.destroy', $sect) }}" method="POST"
                                             class="inline">
                                             @csrf
                                             @method('DELETE')
@@ -115,22 +115,22 @@
             <div class="table-footer-control">
 
                 <span class="table-pagination-info">
-                    Showing {{ $castes->firstItem() ?? 0 }}
-                    to {{ $castes->lastItem() ?? 0 }}
-                    of {{ $castes->total() }} entries
+                    Showing {{ $sects->firstItem() ?? 0 }}
+                    to {{ $sects->lastItem() ?? 0 }}
+                    of {{ $sects->total() }} entries
                 </span>
 
                 <nav aria-label="Page navigation">
                     <ul class="pagination mb-0 gap-1">
 
                         {{-- Previous Page --}}
-                        <li class="page-item {{ $castes->onFirstPage() ? 'disabled' : '' }}">
-                            @if ($castes->onFirstPage())
+                        <li class="page-item {{ $sects->onFirstPage() ? 'disabled' : '' }}">
+                            @if ($sects->onFirstPage())
                                 <span class="page-link border-0">
                                     <i class="bi bi-chevron-left"></i>
                                 </span>
                             @else
-                                <a class="page-link border-0" href="{{ $castes->previousPageUrl() }}"
+                                <a class="page-link border-0" href="{{ $sects->previousPageUrl() }}"
                                     aria-label="Previous page">
                                     <i class="bi bi-chevron-left"></i>
                                 </a>
@@ -138,19 +138,19 @@
                         </li>
 
                         {{-- Page Numbers --}}
-                        @for ($page = 1; $page <= $castes->lastPage(); $page++)
-                            <li class="page-item {{ $castes->currentPage() == $page ? 'active' : '' }}">
-                                <a class="page-link border-0" href="{{ $castes->url($page) }}"
-                                    aria-current="{{ $castes->currentPage() == $page ? 'page' : 'false' }}">
+                        @for ($page = 1; $page <= $sects->lastPage(); $page++)
+                            <li class="page-item {{ $sects->currentPage() == $page ? 'active' : '' }}">
+                                <a class="page-link border-0" href="{{ $sects->url($page) }}"
+                                    aria-current="{{ $sects->currentPage() == $page ? 'page' : 'false' }}">
                                     {{ $page }}
                                 </a>
                             </li>
                         @endfor
 
                         {{-- Next Page --}}
-                        <li class="page-item {{ $castes->hasMorePages() ? '' : 'disabled' }}">
-                            @if ($castes->hasMorePages())
-                                <a class="page-link border-0" href="{{ $castes->nextPageUrl() }}"
+                        <li class="page-item {{ $sects->hasMorePages() ? '' : 'disabled' }}">
+                            @if ($sects->hasMorePages())
+                                <a class="page-link border-0" href="{{ $sects->nextPageUrl() }}"
                                     aria-label="Next page">
                                     <i class="bi bi-chevron-right"></i>
                                 </a>
