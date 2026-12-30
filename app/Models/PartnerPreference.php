@@ -33,8 +33,8 @@ class PartnerPreference extends Model
     }
 
     // Partner preference belongs to a caste
-    public function caste(): BelongsTo
+    public function sect(): BelongsTo
     {
-        return $this->belongsTo(Caste::class);
+        return $this->belongsTo(Sect::class);
     }
 }

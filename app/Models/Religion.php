@@ -11,9 +11,9 @@ class Religion extends Model
 
     protected $casts = ['status' => 'boolean'];
 
-    public function castes(): HasMany
+    public function sects(): HasMany
     {
-        return $this->hasMany(Caste::class);
+        return $this->hasMany(Sect::class);
     }
 
     public function partnerPreferences(): HasMany

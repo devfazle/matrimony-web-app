@@ -64,9 +64,9 @@ class Profile extends Model
         return $this->belongsTo(Religion::class);
     }
 
-    public function caste(): BelongsTo
+    public function sect(): BelongsTo
     {
-        return $this->belongsTo(Caste::class);
+        return $this->belongsTo(Sect::class);
     }
 
     public function motherTongue(): BelongsTo
