@@ -37,7 +37,7 @@
                                 <li><a href="{{ route('genders.index') }}" class="sidebar-submenu-link {{ request()->routeIs('genders.*') ? 'active' : '' }}">Gender</a></li>
                                 <li><a href="{{ route('marital-statuses.index') }}" class="sidebar-submenu-link {{ request()->routeIs('marital-statuses.*') ? 'active' : '' }}">Marital Status</a></li>
                                 <li><a href="{{ route('religions.index') }}" class="sidebar-submenu-link {{ request()->routeIs('religions.*') ? 'active' : '' }}">Religion</a></li>
-                                <li><a href="{{ route('sects.index') }}" class="sidebar-submenu-link {{ request()->routeIs('sects.*') ? 'active' : '' }}">Caste</a></li>
+                                <li><a href="{{ route('sects.index') }}" class="sidebar-submenu-link {{ request()->routeIs('sects.*') ? 'active' : '' }}">Sect</a></li>
                                 <li><a href="{{ route('mother-tongues.index') }}" class="sidebar-submenu-link {{ request()->routeIs('mother-tongues.*') ? 'active' : '' }}">Mother Tongue</a></li>
                                 <li><a href="{{ route('subscription-plans.index') }}" class="sidebar-submenu-link {{ request()->routeIs('subscription-plans.*') ? 'active' : '' }}">Subscription Plan</a></li>
                                 <li><a href="{{ route('countries.index') }}" class="sidebar-submenu-link {{ request()->routeIs('countries.*') ? 'active' : '' }}">Country</a></li>

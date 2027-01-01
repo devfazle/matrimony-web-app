@@ -32,6 +32,10 @@
                             <td>Name:</td>
                             <td>{{ $division->name }}</td>
                         </tr>
+                        <tr>
+                            <td>Country:</td>
+                            <td>{{ $division->country->name }}</td>
+                        </tr>
 
                         <tr>
                             <td>Slug:</td>

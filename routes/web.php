@@ -8,6 +8,7 @@ use App\Http\Controllers\DivisionController;
 use App\Http\Controllers\GenderController;
 use App\Http\Controllers\MaritalStatusController;
 use App\Http\Controllers\MotherTongueController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReligionController;
 use App\Http\Controllers\SectController;
 use App\Http\Controllers\SubscriptionPlanController;
@@ -37,5 +38,8 @@ Route::middleware('auth')->group(function () {
     Route::resource('countries', CountryController::class);
     Route::resource('districts', DistrictController::class);
     Route::resource('divisions', DivisionController::class);
+    Route::resource('profiles', ProfileController::class);
+    Route::get('/get-sects/{religion}', [ProfileController::class, 'getSects'])
+        ->name('profiles.getSects');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });

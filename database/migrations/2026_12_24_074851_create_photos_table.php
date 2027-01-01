@@ -17,7 +17,11 @@ return new class extends Migration
                 ->constrained('profiles')
                 ->cascadeOnDelete();
             $table->string('photo_url', 500)->nullable();
-            $table->date('upload_date')->nullable();
+            $table->enum('photo_visibility', [
+                'public',
+                'private',
+                'hidden'
+            ])->default('public');
             $table->timestamps();
         });
     }

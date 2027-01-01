@@ -40,7 +40,20 @@
                             </div>
                         @enderror
                     </div>
-
+                    <div class="mb-3">
+                        <label for="selectDefault" class="form-label-custom">Country</label>
+                        <select name="country_id" class="form-select-custom" id="selectDefault">
+                            <option selected>Select country...</option>
+                            @foreach ($countries as $country)
+                                <option value="{{ $country->id }}">{{ $country->name }}</option>
+                            @endforeach
+                        </select>
+                        @error('country_id')
+                            <div class="form-feedback-custom invalid-custom">
+                                <i class="bi bi-exclamation-circle-fill"></i> {{ $message }}
+                            </div>
+                        @enderror
+                    </div>
                     <!-- Custom dropdown select -->
                     <div class="mb-3">
                         <label for="divisionStatus" class="form-label-custom">Status</label>

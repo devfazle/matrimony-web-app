@@ -10,8 +10,7 @@ class Photo extends Model
     protected $fillable = [
         'profile_id',
         'photo_url',
-        'upload_date',
-        'is_verified',
+        'photo_visibility'
     ];
 
     protected function casts(): array

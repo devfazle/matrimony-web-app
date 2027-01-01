@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Country;
 use App\Models\Division;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -16,17 +17,21 @@ class DivisionController extends Controller
 
     public function create()
     {
-        return view('admin.division.create-division');
+        $countries = Country::select('id', 'name')->where('status', 1)->get();
+        return view('admin.division.create-division', compact('countries'));
     }
 
     public function store(Request $request)
     {
         $request->validate([
             'name' => 'required|string|max:255|unique:divisions,name',
+            'country_id' => 'required|exists:countries,id',
+            'status' => 'required|boolean',
         ]);
 
         Division::create([
             'name'   => $request->name,
+            'country_id' => $request->country_id,
             'slug'   => Str::slug($request->name),
             'status' => $request->boolean('status'),
         ]);
@@ -42,17 +47,21 @@ class DivisionController extends Controller
 
     public function edit(Division $division)
     {
-        return view('admin.division.edit-division', compact('division'));
+        $countries = Country::select('id', 'name')->where('status', 1)->get();
+        return view('admin.division.edit-division', compact('division', 'countries'));
     }
 
     public function update(Request $request, Division $division)
     {
         $request->validate([
             'name' => 'required|string|max:255|unique:divisions,name,' . $division->id,
+            'country_id' => 'required|exists:countries,id',
+            'status' => 'required|boolean',
         ]);
 
         $division->update([
             'name'   => $request->name,
+            'country_id' => $request->country_id,
             'slug'   => Str::slug($request->name),
             'status' => $request->boolean('status'),
         ]);
