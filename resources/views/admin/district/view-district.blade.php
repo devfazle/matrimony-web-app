@@ -34,6 +34,11 @@
                         </tr>
 
                         <tr>
+                            <td>Name:</td>
+                            <td>{{ $district->division->name }}</td>
+                        </tr>
+
+                        <tr>
                             <td>Slug:</td>
                             <td>{{ $district->slug }}</td>
                         </tr>

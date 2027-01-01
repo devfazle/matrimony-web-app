@@ -68,6 +68,7 @@
                         <tr>
                             <th>Sl</th>
                             <th>Name</th>
+                            <th>Division</th>
                             <th>Slug</th>
                             <th>Status</th>
                             <th class="text-center">Actions</th>
@@ -79,6 +80,7 @@
                             <tr>
                                 <td>{{ $loop->iteration }}</td>
                                 <td>{{ $district->name }}</td>
+                                <td>{{ $district->division->name }}</td>
                                 <td>{{ $district->slug }}</td>
                                 <td><span
                                         class="badge-table {{ $district->status ? 'success' : 'failed' }}">{{ $district->status ? 'Active' : 'Inactive' }}</span>

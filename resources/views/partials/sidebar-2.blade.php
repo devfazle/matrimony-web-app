@@ -41,8 +41,8 @@
                                 <li><a href="{{ route('mother-tongues.index') }}" class="sidebar-submenu-link {{ request()->routeIs('mother-tongues.*') ? 'active' : '' }}">Mother Tongue</a></li>
                                 <li><a href="{{ route('subscription-plans.index') }}" class="sidebar-submenu-link {{ request()->routeIs('subscription-plans.*') ? 'active' : '' }}">Subscription Plan</a></li>
                                 <li><a href="{{ route('countries.index') }}" class="sidebar-submenu-link {{ request()->routeIs('countries.*') ? 'active' : '' }}">Country</a></li>
-                                <li><a href="{{ route('districts.index') }}" class="sidebar-submenu-link {{ request()->routeIs('districts.*') ? 'active' : '' }}">District</a></li>
                                 <li><a href="{{ route('divisions.index') }}" class="sidebar-submenu-link {{ request()->routeIs('divisions.*') ? 'active' : '' }}">Division</a></li>
+                                <li><a href="{{ route('districts.index') }}" class="sidebar-submenu-link {{ request()->routeIs('districts.*') ? 'active' : '' }}">District</a></li>
                             </ul>
                         </div>
                     </li>

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\District;
+use App\Models\Division;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -16,17 +17,21 @@ class DistrictController extends Controller
 
     public function create()
     {
-        return view('admin.district.create-district');
+        $divisions = Division::select('id', 'name')->where('status', 1)->get();
+        return view('admin.district.create-district', compact('divisions'));
     }
 
     public function store(Request $request)
     {
         $request->validate([
             'name' => 'required|string|max:255|unique:districts,name',
+            'division_id' => 'required|exists:divisions,id',
+            'status' => 'required|boolean',
         ]);
 
         District::create([
             'name'   => $request->name,
+            'division_id' => $request->division_id,
             'slug'   => Str::slug($request->name),
             'status' => $request->boolean('status'),
         ]);
@@ -42,18 +47,21 @@ class DistrictController extends Controller
 
     public function edit(District $district)
     {
-        // print_r($district);
-        return view('admin.district.edit-district', compact('district'));
+        $divisions = Division::select('id', 'name')->where('status', 1)->get();
+        return view('admin.district.edit-district', compact('district', $divisions));
     }
 
     public function update(Request $request, District $district)
     {
         $request->validate([
             'name' => 'required|string|max:255|unique:districts,name,' . $district->id,
+            'division_id' => 'required|exists:divisions,id',
+            'status' => 'required|boolean',
         ]);
 
         $district->update([
             'name'   => $request->name,
+            'division_id' => $request->division_id,
             'slug'   => Str::slug($request->name),
             'status' => $request->boolean('status'),
         ]);
