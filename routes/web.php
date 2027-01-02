@@ -41,5 +41,9 @@ Route::middleware('auth')->group(function () {
     Route::resource('profiles', ProfileController::class);
     Route::get('/get-sects/{religion}', [ProfileController::class, 'getSects'])
         ->name('profiles.getSects');
+    Route::get('/get-divisions/{country}', [ProfileController::class, 'getDivisions'])
+        ->name('profiles.getDivisions');
+    Route::get('/get-districts/{division}', [ProfileController::class, 'getDistricts'])
+        ->name('profiles.getDistricts');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });

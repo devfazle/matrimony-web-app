@@ -1,177 +1,277 @@
+
 @extends('layouts.app')
 
 @section('content')
-    <!-- START: Page Header Banner -->
-    <div class="page-header">
-        <div>
-            <h1 class="page-title">District</h1>
-            {{-- <p class="page-subtitle">Highly customizable, responsive tabular data component templates.</p> --}}
+
+<div class="container py-4">
+
+    @if (!$profile)
+
+        <div class="alert alert-info">
+            You haven't created your profile yet.
+            <a href="{{ route('profiles.create') }}">Create Profile</a>
         </div>
-        <nav aria-label="breadcrumb">
-            <ol class="breadcrumb mb-0">
-                <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none text-muted-green">Master Data</a></li>
-                {{-- <li class="breadcrumb-item text-muted-green">Components</li> --}}
-                <li class="breadcrumb-item active text-main" aria-current="page">District</li>
-            </ol>
-        </nav>
-    </div>
-    <!-- END: Page Header Banner -->
-    @if (session('success'))
-        {{-- <div class="alert alert-success">{{ session('success') }}</div> --}}
-        <!-- Alert Success -->
-        <div class="alert-custom alert-custom-success">
-            <i class="bi bi-check-circle-fill alert-custom-icon"></i>
-            <div class="alert-custom-content">
-                <strong>Success Alert:</strong> {{ session('success') }}
+
+    @else
+
+        <!-- Profile Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h3>{{ $profile->full_name }}</h3>
+                <p class="text-muted mb-0">My Profile</p>
             </div>
-            <button class="alert-custom-close" type="button" aria-label="Close" onclick="this.parentElement.remove();">
-                <i class="bi bi-x-lg"></i>
-            </button>
+
+            <a href="{{ route('profiles.edit', $profile->id) }}"
+               class="btn btn-primary">
+                Edit Profile
+            </a>
         </div>
-    @endif
-    <!-- START: Basic Table Card Container -->
-    <div class="table-card-custom">
-        <!-- Header Controls -->
-        <div class="table-header-control">
-            <!-- Search bar -->
-            <div class="table-search-box">
-                <i class="bi bi-search table-search-icon"></i>
-                <input type="text" class="table-search-input" placeholder="Search orders or products...">
+
+        <!-- Basic Information -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Basic Information</h5>
             </div>
-            <!-- Action buttons / Filter options -->
-            <div class="table-filter-group">
-                <div class="dropdown">
-                    <button class="btn-table-action dropdown-toggle" type="button" id="dropdownFilterStatus"
-                        data-bs-toggle="dropdown" aria-expanded="false">
-                        <i class="bi bi-funnel"></i> Status Filter
-                    </button>
-                    <ul class="dropdown-menu" aria-labelledby="dropdownFilterStatus">
-                        <li><a class="dropdown-item" href="#">All Statuses</a></li>
-                        <li><a class="dropdown-item" href="#">Paid / Success</a></li>
-                        <li><a class="dropdown-item" href="#">Processing</a></li>
-                        <li><a class="dropdown-item" href="#">Cancelled / Failed</a></li>
-                    </ul>
+
+            <div class="card-body">
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Full Name:</strong>
+                        {{ $profile->full_name ?? 'N/A' }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Date of Birth:</strong>
+                        {{ $profile->date_of_birth?->format('d M Y') ?? 'N/A' }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Gender:</strong>
+                        {{ $profile->gender?->name ?? 'N/A' }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Marital Status:</strong>
+                        {{ $profile->maritalStatus?->name ?? 'N/A' }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Height:</strong>
+                        {{ $profile->height ?? 'N/A' }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Religion:</strong>
+                        {{ $profile->religion?->name ?? 'N/A' }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Sect:</strong>
+                        {{ $profile->sect?->name ?? 'N/A' }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Mother Tongue:</strong>
+                        {{ $profile->motherTongue?->name ?? 'N/A' }}
+                    </div>
+
                 </div>
-                <button class="btn-table-action" type="button">
-                    <i class="bi bi-file-earmark-arrow-down"></i> Export
-                </button>
-                <a href="{{ route('districts.create') }}" class="btn-custom btn-custom-secondary" type="button">Create
-                    District</a>
             </div>
         </div>
 
-        @if ($districts->isNotEmpty())
-            <!-- Responsive Table Wrapper -->
-            <div class="table-responsive">
-                <table class="table-custom">
-                    <thead>
-                        <tr>
-                            <th>Sl</th>
-                            <th>Name</th>
-                            <th>Slug</th>
-                            <th>Status</th>
-                            <th class="text-center">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <!-- Row 1 -->
-                        @foreach ($districts as $district)
-                            <tr>
-                                <td>{{ $loop->iteration }}</td>
-                                <td>{{ $district->name }}</td>
-                                <td>{{ $district->slug }}</td>
-                                <td><span
-                                        class="badge-table {{ $district->status ? 'success' : 'failed' }}">{{ $district->status ? 'Active' : 'Inactive' }}</span>
-                                </td>
-                                <td>
-                                    <div class="d-flex justify-content-center gap-1">
-                                        <a href="{{ route('districts.show', $district) }}" class="table-btn-action"
-                                            title="View details"><i class="bi bi-eye"></i></a>
-                                        <a href="{{ route('districts.edit', $district) }}" class="table-btn-action"
-                                            title="Edit row"><i class="bi bi-pencil"></i></a>
-                                        {{-- <a href="#" class="table-btn-action delete" title="Delete row"><i
-                                            class="bi bi-trash"></i></a> --}}
-                                        <form action="{{ route('districts.destroy', $district) }}" method="POST"
-                                            class="inline">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="table-btn-action delete"
-                                                onclick="return confirm('Are you sure you want to delete this product?')">
-                                                <i class="bi bi-trash"></i>
-                                            </button>
-                                        </form>
-                                    </div>
-
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+        <!-- Professional Information -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Professional Information</h5>
             </div>
 
+            <div class="card-body">
+                <div class="row">
 
-            <!-- Footer Controls / Pagination -->
-            <div class="table-footer-control">
+                    <div class="col-md-6 mb-3">
+                        <strong>Occupation:</strong>
+                        {{ $profile->occupation ?? 'N/A' }}
+                    </div>
 
-                <span class="table-pagination-info">
-                    Showing {{ $districts->firstItem() ?? 0 }}
-                    to {{ $districts->lastItem() ?? 0 }}
-                    of {{ $districts->total() }} entries
-                </span>
+                    <div class="col-md-6 mb-3">
+                        <strong>Company:</strong>
+                        {{ $profile->company_name ?? 'N/A' }}
+                    </div>
 
-                <nav aria-label="Page navigation">
-                    <ul class="pagination mb-0 gap-1">
+                    <div class="col-md-6 mb-3">
+                        <strong>Annual Income:</strong>
+                        {{ $profile->annual_income ?? 'N/A' }}
+                    </div>
 
-                        {{-- Previous Page --}}
-                        <li class="page-item {{ $districts->onFirstPage() ? 'disabled' : '' }}">
-                            @if ($districts->onFirstPage())
-                                <span class="page-link border-0">
-                                    <i class="bi bi-chevron-left"></i>
-                                </span>
-                            @else
-                                <a class="page-link border-0" href="{{ $districts->previousPageUrl() }}"
-                                    aria-label="Previous page">
-                                    <i class="bi bi-chevron-left"></i>
-                                </a>
-                            @endif
-                        </li>
+                </div>
+            </div>
+        </div>
 
-                        {{-- Page Numbers --}}
-                        @for ($page = 1; $page <= $districts->lastPage(); $page++)
-                            <li class="page-item {{ $districts->currentPage() == $page ? 'active' : '' }}">
-                                <a class="page-link border-0" href="{{ $districts->url($page) }}"
-                                    aria-current="{{ $districts->currentPage() == $page ? 'page' : 'false' }}">
-                                    {{ $page }}
-                                </a>
-                            </li>
-                        @endfor
+        <!-- Contact Information -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Contact Information</h5>
+            </div>
 
-                        {{-- Next Page --}}
-                        <li class="page-item {{ $districts->hasMorePages() ? '' : 'disabled' }}">
-                            @if ($districts->hasMorePages())
-                                <a class="page-link border-0" href="{{ $districts->nextPageUrl() }}"
-                                    aria-label="Next page">
-                                    <i class="bi bi-chevron-right"></i>
-                                </a>
-                            @else
-                                <span class="page-link border-0">
-                                    <i class="bi bi-chevron-right"></i>
-                                </span>
-                            @endif
-                        </li>
+            <div class="card-body">
+                <div class="row">
 
-                    </ul>
-                </nav>
+                    <div class="col-md-6 mb-3">
+                        <strong>Guardian Phone:</strong>
+                        {{ $profile->guardian_number ?? 'N/A' }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Emergency Phone:</strong>
+                        {{ $profile->emergency_contact_number ?? 'N/A' }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Present Address:</strong>
+                        {{ $profile->present_address ?? 'N/A' }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Permanent Address:</strong>
+                        {{ $profile->permanent_address ?? 'N/A' }}
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Location Information -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Location Information</h5>
+            </div>
+
+            <div class="card-body">
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Country:</strong>
+                        {{ $profile->country?->name ?? 'N/A' }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Division:</strong>
+                        {{ $profile->division?->name ?? 'N/A' }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>District:</strong>
+                        {{ $profile->district?->name ?? 'N/A' }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Upazila / Thana:</strong>
+                        {{ $profile->upazila_or_thana ?? 'N/A' }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Postal Code:</strong>
+                        {{ $profile->postal_code ?? 'N/A' }}
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- About Me -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">About Me</h5>
+            </div>
+
+            <div class="card-body">
+                {{ $profile->about_me ?: 'No information provided.' }}
+            </div>
+        </div>
+
+        <!-- Photos -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">My Photos</h5>
+            </div>
+
+            <div class="card-body">
+                <div class="row">
+
+                    @forelse($profile->photos as $photo)
+
+                        <div class="col-md-4 col-6 mb-3">
+                            <img
+                                src="{{ asset('storage/' . $photo->photo_url) }}"
+                                alt="Profile Photo"
+                                class="img-fluid rounded"
+                                style="width: 100%; height: 200px; object-fit: cover;">
+
+                            <div class="mt-2">
+                                <small class="text-muted">
+                                    Visibility: {{ ucfirst($photo->visibility) }}
+                                </small>
+                            </div>
+                        </div>
+
+                    @empty
+
+                        <div class="col-12">
+                            <p class="text-muted mb-0">No photos uploaded.</p>
+                        </div>
+
+                    @endforelse
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Education -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Education</h5>
+            </div>
+
+            <div class="card-body">
+
+                @forelse($profile->educations as $education)
+
+                    <div class="border-bottom pb-3 mb-3">
+                        <h6>{{ $education->institute_name }}</h6>
+
+                        <p class="mb-1">
+                            <strong>Subject:</strong>
+                            {{ $education->subject ?? 'N/A' }}
+                        </p>
+
+                        <p class="mb-0">
+                            <strong>Result:</strong>
+                            {{ $education->result ?? 'N/A' }}
+                        </p>
+                    </div>
+
+                @empty
+
+                    <p class="text-muted mb-0">
+                        No education information added.
+                    </p>
+
+                @endforelse
 
             </div>
-        @else
-            <div class="alert alert-soft-warning mb-3 d-flex align-items-center gap-2">
-                <i class="bi bi-bell-fill alert-icon-wrapper"></i>
-                <div><strong>Soft Warning:</strong> No data found.</div>
-            </div>
-        @endif
+        </div>
 
+        <!-- Edit Button -->
+        <div class="text-end mb-4">
+            <a href="{{ route('profiles.edit', $profile->id) }}"
+               class="btn btn-primary">
+                Edit My Profile
+            </a>
+        </div>
 
-    </div>
-    <!-- END: Basic Table Card Container -->
+    @endif
+
+</div>
+
 @endsection

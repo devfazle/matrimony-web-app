@@ -79,7 +79,7 @@ class Profile extends Model
         return $this->hasMany(Photo::class);
     }
 
-    public function education(): HasMany
+    public function educations(): HasMany
     {
         return $this->hasMany(Education::class);
     }

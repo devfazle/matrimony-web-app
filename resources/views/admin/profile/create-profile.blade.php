@@ -216,49 +216,39 @@
 
                     <div class="row g-3">
 
+                        {{-- Country --}}
                         <div class="col-md-4">
                             <label class="form-label-custom">Country</label>
-                            <select name="country_id" class="form-select-custom">
+
+                            <select name="country_id" id="country_id" class="form-select-custom">
                                 <option value="">Select Country</option>
+
                                 @foreach ($countries as $country)
-                                    <option value="{{ $country->id }}" @selected(old('country_id') == $country->id)>
+                                    <option value="{{ $country->id }}">
                                         {{ $country->name }}
                                     </option>
                                 @endforeach
                             </select>
-                            @error('country_id')
-                                <div class="text-danger">{{ $message }}</div>
-                            @enderror
                         </div>
 
+
+                        {{-- Division --}}
                         <div class="col-md-4">
                             <label class="form-label-custom">Division</label>
-                            <select name="division_id" class="form-select-custom">
-                                <option value="">Select Division</option>
-                                @foreach ($divisions as $division)
-                                    <option value="{{ $division->id }}" @selected(old('division_id') == $division->id)>
-                                        {{ $division->name }}
-                                    </option>
-                                @endforeach
+
+                            <select name="division_id" id="division_id" class="form-select-custom" disabled>
+                                <option value="">Select Country First</option>
                             </select>
-                            @error('division_id')
-                                <div class="text-danger">{{ $message }}</div>
-                            @enderror
                         </div>
 
+
+                        {{-- District --}}
                         <div class="col-md-4">
                             <label class="form-label-custom">District</label>
-                            <select name="district_id" class="form-select-custom">
-                                <option value="">Select District</option>
-                                @foreach ($districts as $district)
-                                    <option value="{{ $district->id }}" @selected(old('district_id') == $district->id)>
-                                        {{ $district->name }}
-                                    </option>
-                                @endforeach
+
+                            <select name="district_id" id="district_id" class="form-select-custom" disabled>
+                                <option value="">Select Division First</option>
                             </select>
-                            @error('district_id')
-                                <div class="text-danger">{{ $message }}</div>
-                            @enderror
                         </div>
 
                         <div class="col-md-6">
@@ -308,146 +298,73 @@
             </div>
 
             {{-- PHOTOS --}}
-            <div class="col-12">
-                <div class="card border-light shadow-sm p-4">
+            <div class="mb-3">
+                <label class="form-label-custom">Photos</label>
 
-                    <div class="d-flex justify-content-between align-items-center mb-4">
-                        <div>
-                            <h5 class="card-title mb-1">Profile Photos</h5>
-                            <p class="text-muted small mb-0">
-                                You can upload maximum 3 photos.
-                            </p>
+                <div id="photoContainer">
+
+                    <div class="row g-2 align-items-end photo-row mb-2">
+                        <div class="col-md-6">
+                            <input type="file" name="photos[]" class="form-control-custom" accept="image/*">
                         </div>
 
-                        <button type="button" class="btn-custom btn-custom-primary" id="addPhoto">
-                            + Add Photo
-                        </button>
-                    </div>
-
-                    <div id="photoContainer">
-
-                        {{-- First Photo --}}
-                        <div class="photo-item border rounded p-3 mb-3">
-
-                            <div class="d-flex justify-content-between mb-3">
-                                <h6>Photo 1</h6>
-                            </div>
-
-                            <div class="row g-3">
-
-                                <div class="col-md-6">
-                                    <label class="form-label-custom">Choose Photo</label>
-
-                                    <input type="file" name="photos[0]" class="form-control-custom"
-                                        accept="image/jpeg,image/png,image/webp">
-
-                                    @error('photos.0')
-                                        <div class="text-danger">{{ $message }}</div>
-                                    @enderror
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label class="form-label-custom">Photo Visibility</label>
-
-                                    <select name="photo_visibility[0]" class="form-select-custom">
-
-                                        <option value="public">Public</option>
-                                        <option value="private">Private</option>
-                                        <option value="hidden">Hidden</option>
-
-                                    </select>
-                                </div>
-
-                            </div>
+                        <div class="col-md-4">
+                            <select name="photo_visibility[]" class="form-select-custom">
+                                <option value="public">Public</option>
+                                <option value="private">Private</option>
+                                <option value="hidden">Hidden</option>
+                            </select>
                         </div>
 
+                        {{-- <div class="col-md-2">
+                            <button type="button" class="btn btn-danger btn-sm remove-photo">
+                                Remove
+                            </button>
+                        </div> --}}
                     </div>
-
-                    <small class="text-muted" id="photoCount">
-                        1 of 3 photos added
-                    </small>
 
                 </div>
+
+                <button type="button" id="addPhoto" class="btn btn-success btn-sm mt-1">
+                    + Add Photo
+                </button>
+                <small class="text-muted d-block mt-1">Maximum 3 photos.</small>
             </div>
 
             {{-- EDUCATION --}}
-            <div class="col-12">
-                <div class="card border-light shadow-sm p-4">
+            <div class="mb-3">
+                <label class="form-label-custom">Education</label>
 
-                    <div class="d-flex justify-content-between align-items-center mb-4">
-                        <h5 class="card-title mb-0">Education Information</h5>
+                <div id="educationContainer">
 
-                        <button type="button" class="btn-custom btn-custom-primary" id="addEducation">
-                            + Add Education
-                        </button>
-                    </div>
+                    <div class="row g-2 align-items-end education-row mb-2">
 
-                    <div id="educationContainer">
+                        <div class="col-md-4">
+                            <input type="text" name="institute_name[]" class="form-control-custom"
+                                placeholder="Institute Name">
+                        </div>
 
-                        @php
-                            $oldEducations = old('educations', [
-                                ['institute_name' => '', 'subject' => '', 'result' => ''],
-                            ]);
-                        @endphp
+                        <div class="col-md-3">
+                            <input type="text" name="subject[]" class="form-control-custom" placeholder="Subject">
+                        </div>
 
-                        @foreach ($oldEducations as $index => $education)
-                            <div class="education-item border rounded p-3 mb-3">
+                        <div class="col-md-3">
+                            <input type="text" name="result[]" class="form-control-custom" placeholder="Result">
+                        </div>
 
-                                <div class="d-flex justify-content-between mb-3">
-                                    <h6>Education {{ $loop->iteration }}</h6>
-
-                                    @if (!$loop->first)
-                                        <button type="button" class="btn btn-sm btn-danger removeEducation">
-                                            Remove
-                                        </button>
-                                    @endif
-                                </div>
-
-                                <div class="row g-3">
-
-                                    <div class="col-md-4">
-                                        <label class="form-label-custom">
-                                            Institute Name
-                                        </label>
-
-                                        <input type="text" name="educations[{{ $index }}][institute_name]"
-                                            value="{{ $education['institute_name'] ?? '' }}" class="form-control-custom">
-
-                                        @error("educations.$index.institute_name")
-                                            <div class="text-danger">{{ $message }}</div>
-                                        @enderror
-                                    </div>
-
-                                    <div class="col-md-4">
-                                        <label class="form-label-custom">
-                                            Subject / Degree
-                                        </label>
-
-                                        <input type="text" name="educations[{{ $index }}][subject]"
-                                            value="{{ $education['subject'] ?? '' }}" class="form-control-custom">
-
-                                        @error("educations.$index.subject")
-                                            <div class="text-danger">{{ $message }}</div>
-                                        @enderror
-                                    </div>
-
-                                    <div class="col-md-4">
-                                        <label class="form-label-custom">Result</label>
-
-                                        <input type="text" name="educations[{{ $index }}][result]"
-                                            value="{{ $education['result'] ?? '' }}" class="form-control-custom">
-
-                                        @error("educations.$index.result")
-                                            <div class="text-danger">{{ $message }}</div>
-                                        @enderror
-                                    </div>
-
-                                </div>
-                            </div>
-                        @endforeach
+                        {{-- <div class="col-md-2">
+                            <button type="button" class="btn btn-danger btn-sm remove-education">
+                                Remove
+                            </button>
+                        </div> --}}
 
                     </div>
+
                 </div>
+
+                <button type="button" id="addEducation" class="btn btn-success btn-sm mt-1">
+                    + Add Education
+                </button>
             </div>
 
             {{-- BUTTONS --}}
@@ -468,145 +385,90 @@
 
     {{-- JAVASCRIPT --}}
     <script>
-        let educationIndex = {{ count($oldEducations) }};
+        document.addEventListener('DOMContentLoaded', function() {
 
-        document.getElementById('addEducation').addEventListener('click', function() {
+            // Photos
+            const photoContainer = document.getElementById('photoContainer');
+            const addPhoto = document.getElementById('addPhoto');
 
-            const container = document.getElementById('educationContainer');
+            addPhoto.addEventListener('click', function() {
 
-            const html = `
-            <div class="education-item border rounded p-3 mb-3">
+                if (photoContainer.querySelectorAll('.photo-row').length >= 3) {
+                    alert('Maximum 3 photos allowed.');
+                    return;
+                }
 
-                <div class="d-flex justify-content-between mb-3">
-                    <h6>Education ${educationIndex + 1}</h6>
-
-                    <button type="button"
-                        class="btn btn-sm btn-danger removeEducation">
+                photoContainer.insertAdjacentHTML('beforeend', `
+            <div class="row g-2 align-items-end photo-row mb-2">
+                <div class="col-md-6">
+                    <input type="file" name="photos[]" class="form-control-custom" accept="image/*">
+                </div>
+                <div class="col-md-4">
+                    <select name="photo_visibility[]" class="form-select-custom">
+                        <option value="public">Public</option>
+                        <option value="private">Private</option>
+                        <option value="hidden">Hidden</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="button" class="btn btn-danger btn-sm remove-photo">
                         Remove
                     </button>
                 </div>
-
-                <div class="row g-3">
-
-                    <div class="col-md-4">
-                        <label class="form-label-custom">Institute Name</label>
-                        <input type="text"
-                            name="educations[${educationIndex}][institute_name]"
-                            class="form-control-custom">
-                    </div>
-
-                    <div class="col-md-4">
-                        <label class="form-label-custom">Subject / Degree</label>
-                        <input type="text"
-                            name="educations[${educationIndex}][subject]"
-                            class="form-control-custom">
-                    </div>
-
-                    <div class="col-md-4">
-                        <label class="form-label-custom">Result</label>
-                        <input type="text"
-                            name="educations[${educationIndex}][result]"
-                            class="form-control-custom">
-                    </div>
-
-                </div>
             </div>
-        `;
+        `);
 
-            container.insertAdjacentHTML('beforeend', html);
+                updatePhotoButton();
+            });
 
-            educationIndex++;
-        });
+            photoContainer.addEventListener('click', function(e) {
+                if (e.target.classList.contains('remove-photo')) {
+                    e.target.closest('.photo-row').remove();
+                    updatePhotoButton();
+                }
+            });
 
-        document.getElementById('educationContainer').addEventListener('click', function(e) {
-
-            if (e.target.classList.contains('removeEducation')) {
-                e.target.closest('.education-item').remove();
+            function updatePhotoButton() {
+                addPhoto.disabled = photoContainer.querySelectorAll('.photo-row').length >= 3;
             }
 
-        });
 
-        let photoIndex = 1;
+            // Education
+            const educationContainer = document.getElementById('educationContainer');
+            const addEducation = document.getElementById('addEducation');
 
-        const photoContainer = document.getElementById('photoContainer');
-        const addPhotoButton = document.getElementById('addPhoto');
-        const photoCount = document.getElementById('photoCount');
+            addEducation.addEventListener('click', function() {
 
-        addPhotoButton.addEventListener('click', function() {
-
-            const currentPhotos = photoContainer.querySelectorAll('.photo-item').length;
-
-            if (currentPhotos >= 3) {
-                alert('You can upload maximum 3 photos.');
-                return;
-            }
-
-            const html = `
-            <div class="photo-item border rounded p-3 mb-3">
-
-                <div class="d-flex justify-content-between mb-3">
-                    <h6>Photo ${photoIndex + 1}</h6>
-
-                    <button type="button"
-                        class="btn btn-sm btn-danger removePhoto">
+                educationContainer.insertAdjacentHTML('beforeend', `
+            <div class="row g-2 align-items-end education-row mb-2">
+                <div class="col-md-4">
+                    <input type="text" name="institute_name[]" class="form-control-custom"
+                        placeholder="Institute Name">
+                </div>
+                <div class="col-md-3">
+                    <input type="text" name="subject[]" class="form-control-custom"
+                        placeholder="Subject">
+                </div>
+                <div class="col-md-3">
+                    <input type="text" name="result[]" class="form-control-custom"
+                        placeholder="Result">
+                </div>
+                <div class="col-md-2">
+                    <button type="button" class="btn btn-danger btn-sm remove-education">
                         Remove
                     </button>
                 </div>
-
-                <div class="row g-3">
-
-                    <div class="col-md-6">
-                        <label class="form-label-custom">Choose Photo</label>
-
-                        <input type="file"
-                            name="photos[${photoIndex}]"
-                            class="form-control-custom"
-                            accept="image/jpeg,image/png,image/webp">
-                    </div>
-
-                    <div class="col-md-6">
-                        <label class="form-label-custom">Photo Visibility</label>
-
-                        <select name="photo_visibility[${photoIndex}]"
-                            class="form-select-custom">
-
-                            <option value="public">Public</option>
-                            <option value="private">Private</option>
-                            <option value="hidden">Hidden</option>
-
-                        </select>
-                    </div>
-
-                </div>
             </div>
-        `;
+        `);
+            });
 
-            photoContainer.insertAdjacentHTML('beforeend', html);
-
-            photoIndex++;
-
-            updatePhotoCount();
-        });
-
-        photoContainer.addEventListener('click', function(e) {
-
-            if (e.target.classList.contains('removePhoto')) {
-
-                e.target.closest('.photo-item').remove();
-
-                updatePhotoCount();
-            }
+            educationContainer.addEventListener('click', function(e) {
+                if (e.target.classList.contains('remove-education')) {
+                    e.target.closest('.education-row').remove();
+                }
+            });
 
         });
-
-        function updatePhotoCount() {
-
-            const count = photoContainer.querySelectorAll('.photo-item').length;
-
-            photoCount.textContent = count + ' of 3 photos added';
-
-            addPhotoButton.disabled = count >= 3;
-        }
 
         document.getElementById('religion_id').addEventListener('change', function() {
 
@@ -642,6 +504,90 @@
                     sectDropdown.innerHTML = '<option value="">Unable to load sects</option>';
                     console.error(error);
                 });
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+
+            const countryDropdown = document.getElementById('country_id');
+            const divisionDropdown = document.getElementById('division_id');
+            const districtDropdown = document.getElementById('district_id');
+
+            // Country changes: load divisions
+            countryDropdown.addEventListener('change', function() {
+
+                const countryId = this.value;
+
+                // Reset division and district
+                divisionDropdown.innerHTML = '<option value="">Select Division</option>';
+                districtDropdown.innerHTML = '<option value="">Select Division First</option>';
+
+                divisionDropdown.disabled = true;
+                districtDropdown.disabled = true;
+
+                if (!countryId) {
+                    divisionDropdown.innerHTML = '<option value="">Select Country First</option>';
+                    return;
+                }
+
+                fetch("{{ route('profiles.getDivisions', ':id') }}".replace(':id', countryId))
+                    .then(response => response.json())
+                    .then(data => {
+
+                        divisionDropdown.innerHTML = '<option value="">Select Division</option>';
+
+                        data.forEach(division => {
+                            const option = document.createElement('option');
+                            option.value = division.id;
+                            option.textContent = division.name;
+
+                            divisionDropdown.appendChild(option);
+                        });
+
+                        divisionDropdown.disabled = false;
+                    })
+                    .catch(error => {
+                        divisionDropdown.innerHTML =
+                            '<option value="">Unable to load divisions</option>';
+                        console.error(error);
+                    });
+            });
+
+
+            // Division changes: load districts
+            divisionDropdown.addEventListener('change', function() {
+
+                const divisionId = this.value;
+
+                districtDropdown.innerHTML = '<option value="">Select District</option>';
+                districtDropdown.disabled = true;
+
+                if (!divisionId) {
+                    districtDropdown.innerHTML = '<option value="">Select Division First</option>';
+                    return;
+                }
+
+                fetch("{{ route('profiles.getDistricts', ':id') }}".replace(':id', divisionId))
+                    .then(response => response.json())
+                    .then(data => {
+
+                        districtDropdown.innerHTML = '<option value="">Select District</option>';
+
+                        data.forEach(district => {
+                            const option = document.createElement('option');
+                            option.value = district.id;
+                            option.textContent = district.name;
+
+                            districtDropdown.appendChild(option);
+                        });
+
+                        districtDropdown.disabled = false;
+                    })
+                    .catch(error => {
+                        districtDropdown.innerHTML =
+                            '<option value="">Unable to load districts</option>';
+                        console.error(error);
+                    });
+            });
+
         });
     </script>
 @endsection
