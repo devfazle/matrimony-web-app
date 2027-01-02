@@ -39,6 +39,10 @@ class ProfileController extends Controller
             ->where('user_id', Auth::id())
             ->first();
 
+        if (!$profile) {
+            return redirect()->route('profiles.create');
+        }
+
         return view('admin.profile.index-profile', compact('profile'));
     }
 
@@ -47,8 +51,6 @@ class ProfileController extends Controller
      */
     public function create()
     {
-        // return view('admin.profile.create-profile');
-
         // One profile per user
         if (auth()->user()->profile) {
             return redirect()->route('profiles.index');
@@ -79,7 +81,6 @@ class ProfileController extends Controller
      * Store a newly created resource in storage.
      */
 
-
     public function store(Request $request)
     {
         // 1. Validate form data
@@ -103,111 +104,87 @@ class ProfileController extends Controller
             'annual_income' => 'nullable|numeric|min:0',
 
             // Contact Information
-            'guardian_number' => 'nullable|string|max:20',
-            'emergency_contact_number' => 'nullable|string|max:20',
+            'guardian_number' => 'required|string|max:20',
+            'emergency_contact_number' => 'required|string|max:20',
 
             // Address Information
-            'country_id' => 'nullable|exists:countries,id',
+            'country_id' => 'required|exists:countries,id',
             'division_id' => 'nullable|exists:divisions,id',
             'district_id' => 'nullable|exists:districts,id',
             'upazila_or_thana' => 'nullable|string|max:100',
             'postal_code' => 'nullable|string|max:20',
-            'present_address' => 'nullable|string',
+            'present_address' => 'required|string',
             'permanent_address' => 'nullable|string',
             'about_me' => 'nullable|string',
 
-            // Photos
-            'photos' => 'nullable|array|max:3',
-            'photos.*' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'photo_visibility' => 'nullable|array',
+            'photos' => 'required|array|min:1|max:3',
+            'photos.*' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'photo_visibility' => 'required|array|min:1|max:3',
             'photo_visibility.*' => 'required|in:public,private,hidden',
 
             // Education
-            'institute_name' => 'nullable|array',
-            'institute_name.*' => 'nullable|string|max:150',
-            'subject' => 'nullable|array',
-            'subject.*' => 'nullable|string|max:100',
-            'result' => 'nullable|array',
-            'result.*' => 'nullable|string|max:50',
+            'institute_name' => 'required|array|min:1',
+            'institute_name.*' => 'required|string|max:255',
+
+            'exam_title' => 'required|array|min:1',
+            'exam_title.*' => 'required|string|max:100',
+
+            'subject' => 'required|array|min:1',
+            'subject.*' => 'required|string|max:100',
+
+            'result' => 'required|array|min:1',
+            'result.*' => 'required|string|max:100',
+        ], [
+            'country_id.required' => 'Country is required.',
+            'gender_id.required' => 'Gender is required.',
         ]);
 
+        // 2. Create profile and save related data
         DB::transaction(function () use ($request, $validated) {
 
-            // 2. Create Profile
-            $profile = Profile::create([
+            // Create profile
+            $profile = Profile::create(
+                collect($validated)->except([
+                    'photos',
+                    'photo_visibility',
+                    'institute_name',
+                    'subject',
+                    'result',
+                ])->toArray() + [
+                    'user_id' => Auth::id(),
+                ]
+            );
 
-                'user_id' => Auth::id(),
+            // Save photos
+            foreach ($request->file('photos', []) as $key => $photo) {
 
-                // Basic Information
-                'full_name' => $validated['full_name'],
-                'date_of_birth' => $validated['date_of_birth'],
-                'gender_id' => $validated['gender_id'],
-                'marital_status_id' => $validated['marital_status_id'],
-                'height' => $validated['height'] ?? null,
-                'mother_tongue_id' => $validated['mother_tongue_id'] ?? null,
-
-                // Religious Information
-                'religion_id' => $validated['religion_id'] ?? null,
-                'sect_id' => $validated['sect_id'] ?? null,
-
-                // Professional Information
-                'occupation' => $validated['occupation'] ?? null,
-                'company_name' => $validated['company_name'] ?? null,
-                'annual_income' => $validated['annual_income'] ?? null,
-
-                // Contact Information
-                'guardian_number' => $validated['guardian_number'] ?? null,
-                'emergency_contact_number' => $validated['emergency_contact_number'] ?? null,
-
-                // Address Information
-                'country_id' => $validated['country_id'] ?? null,
-                'division_id' => $validated['division_id'] ?? null,
-                'district_id' => $validated['district_id'] ?? null,
-                'upazila_or_thana' => $validated['upazila_or_thana'] ?? null,
-                'postal_code' => $validated['postal_code'] ?? null,
-                'present_address' => $validated['present_address'] ?? null,
-                'permanent_address' => $validated['permanent_address'] ?? null,
-
-                'about_me' => $validated['about_me'] ?? null,
-            ]);
-
-
-            // 3. Save Photos
-            if ($request->hasFile('photos')) {
-
-                foreach ($request->file('photos') as $key => $photo) {
-
-                    if (!$photo) {
-                        continue;
-                    }
-
-                    $path = $photo->store('profiles/photos', 'public');
-
-                    $profile->photos()->create([
-                        'photo_url' => $path,
-                        'upload_date' => now(),
-                        'is_verified' => false,
-                        'visibility' => $request->input("photo_visibility.$key", 'public'),
-                    ]);
+                if (!$photo) {
+                    continue;
                 }
+
+                $path = $photo->store('profiles/photos', 'public');
+
+                $profile->photos()->create([
+                    'photo_url' => $path,
+                    'upload_date' => now(),
+                    'is_verified' => false,
+                    'photo_visibility' => $validated['photo_visibility'][$key] ?? 'public',
+                ]);
             }
 
+            // Save education
+            foreach ($validated['institute_name'] ?? [] as $key => $institute) {
 
-            // 4. Save Education
-            if ($request->filled('institute_name')) {
-
-                foreach ($request->institute_name as $key => $institute) {
-
-                    if (empty($institute)) {
-                        continue;
-                    }
-
-                    $profile->educations()->create([
-                        'institute_name' => $institute,
-                        'subject' => $request->subject[$key] ?? null,
-                        'result' => $request->result[$key] ?? null,
-                    ]);
+                if (blank($institute)) {
+                    continue;
                 }
+
+                $profile->educations()->create([
+                    'institute_name' => $institute,
+                    'exam_title' => $validated['exam_title'][$key] ?? null,
+                    'subject' => $validated['subject'][$key] ?? null,
+                    'result' => $validated['result'][$key] ?? null,
+                ]);
             }
         });
 
@@ -215,8 +192,6 @@ class ProfileController extends Controller
             ->route('profiles.index')
             ->with('success', 'Profile created successfully!');
     }
-
-
 
     /**
      * Display the specified resource.

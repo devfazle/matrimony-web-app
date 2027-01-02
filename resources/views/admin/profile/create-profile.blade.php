@@ -229,6 +229,9 @@
                                     </option>
                                 @endforeach
                             </select>
+                            @error('country_id')
+                                <div class="text-danger">{{ $message }}</div>
+                            @enderror
                         </div>
 
 
@@ -302,13 +305,27 @@
                 <label class="form-label-custom">Photos</label>
 
                 <div id="photoContainer">
+                    @error('photos')
+                        <small class="text-danger d-block">{{ $message }}</small>
+                    @enderror
 
+                    @error('photos.*')
+                        <small class="text-danger d-block">{{ $message }}</small>
+                    @enderror
+
+                    @error('photo_visibility')
+                        <small class="text-danger d-block">{{ $message }}</small>
+                    @enderror
+
+                    @error('photo_visibility.*')
+                        <small class="text-danger d-block">{{ $message }}</small>
+                    @enderror
                     <div class="row g-2 align-items-end photo-row mb-2">
-                        <div class="col-md-6">
+                        <div class="col-md-3">
                             <input type="file" name="photos[]" class="form-control-custom" accept="image/*">
                         </div>
 
-                        <div class="col-md-4">
+                        <div class="col-md-3">
                             <select name="photo_visibility[]" class="form-select-custom">
                                 <option value="public">Public</option>
                                 <option value="private">Private</option>
@@ -336,35 +353,81 @@
                 <label class="form-label-custom">Education</label>
 
                 <div id="educationContainer">
+                    @error('institute_name')
+                        <small class="text-danger d-block">{{ $message }}</small>
+                    @enderror
 
-                    <div class="row g-2 align-items-end education-row mb-2">
+                    @error('institute_name.*')
+                        <small class="text-danger d-block">{{ $message }}</small>
+                    @enderror
 
-                        <div class="col-md-4">
-                            <input type="text" name="institute_name[]" class="form-control-custom"
-                                placeholder="Institute Name">
+                    @error('exam_title')
+                        <small class="text-danger d-block">{{ $message }}</small>
+                    @enderror
+
+                    @error('exam_title.*')
+                        <small class="text-danger d-block">{{ $message }}</small>
+                    @enderror
+
+                    @error('subject')
+                        <small class="text-danger d-block">{{ $message }}</small>
+                    @enderror
+
+                    @error('subject.*')
+                        <small class="text-danger d-block">{{ $message }}</small>
+                    @enderror
+
+                    @error('result')
+                        <small class="text-danger d-block">{{ $message }}</small>
+                    @enderror
+
+                    @error('result.*')
+                        <small class="text-danger d-block">{{ $message }}</small>
+                    @enderror
+                    @php
+                        $oldEducation = old('institute_name', ['']);
+                    @endphp
+
+                    @foreach ($oldEducation as $i => $institute)
+                        <div class="row g-2 align-items-end education-row mb-2">
+
+                            <div class="col-md-3">
+                                <input type="text" name="institute_name[]" class="form-control-custom"
+                                    placeholder="Institute Name" value="{{ $institute }}" required>
+                            </div>
+
+                            <div class="col-md-3">
+                                <input type="text" name="exam_title[]" class="form-control-custom"
+                                    placeholder="Exam Title" value="{{ old('exam_title.' . $i) }}" required>
+                            </div>
+
+                            <div class="col-md-2">
+                                <input type="text" name="subject[]" class="form-control-custom" placeholder="Subject"
+                                    value="{{ old('subject.' . $i) }}" required>
+                            </div>
+
+                            <div class="col-md-2">
+                                <input type="text" name="result[]" class="form-control-custom" placeholder="Result"
+                                    value="{{ old('result.' . $i) }}" required>
+                            </div>
+
+                            @if ($i > 0)
+                                <div class="col-md-2">
+                                    <button type="button" class="btn btn-danger btn-sm remove-education">
+                                        Remove
+                                    </button>
+                                </div>
+                            @endif
+
                         </div>
-
-                        <div class="col-md-3">
-                            <input type="text" name="subject[]" class="form-control-custom" placeholder="Subject">
-                        </div>
-
-                        <div class="col-md-3">
-                            <input type="text" name="result[]" class="form-control-custom" placeholder="Result">
-                        </div>
-
-                        {{-- <div class="col-md-2">
-                            <button type="button" class="btn btn-danger btn-sm remove-education">
-                                Remove
-                            </button>
-                        </div> --}}
-
-                    </div>
+                    @endforeach
 
                 </div>
 
                 <button type="button" id="addEducation" class="btn btn-success btn-sm mt-1">
                     + Add Education
                 </button>
+                <small class="text-muted d-block mt-1">Maximum 5 education.</small>
             </div>
 
             {{-- BUTTONS --}}
@@ -387,9 +450,69 @@
     <script>
         document.addEventListener('DOMContentLoaded', function() {
 
-            // Photos
+            // ==========================================
+            // HELPER FUNCTIONS
+            // ==========================================
+
+            function createOption(value, text) {
+                const option = document.createElement('option');
+                option.value = value;
+                option.textContent = text;
+                return option;
+            }
+
+            async function loadDropdown(url, dropdown, placeholder, errorMessage) {
+
+                dropdown.innerHTML = '<option value="">Loading...</option>';
+                dropdown.disabled = true;
+
+                try {
+                    const response = await fetch(url);
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP error: ${response.status}`);
+                    }
+
+                    const data = await response.json();
+
+                    dropdown.innerHTML = '';
+                    dropdown.appendChild(createOption('', placeholder));
+
+                    data.forEach(item => {
+                        dropdown.appendChild(createOption(item.id, item.name));
+                    });
+
+                    dropdown.disabled = false;
+
+                } catch (error) {
+                    dropdown.innerHTML = '';
+                    dropdown.appendChild(createOption('', errorMessage));
+                    console.error(error);
+                }
+            }
+
+
+            // ==========================================
+            // PHOTOS
+            // ==========================================
+
             const photoContainer = document.getElementById('photoContainer');
             const addPhoto = document.getElementById('addPhoto');
+
+            function updatePhotoValidation() {
+
+                const photoInputs = photoContainer.querySelectorAll('input[type="file"]');
+
+                const hasPhoto = Array.from(photoInputs).some(input => input.files.length > 0);
+
+                // At least one photo must be selected
+                photoInputs.forEach(input => {
+                    input.required = !hasPhoto;
+                });
+
+                // Maximum 3 photo inputs
+                addPhoto.disabled = photoInputs.length >= 3;
+            }
 
             addPhoto.addEventListener('click', function() {
 
@@ -399,193 +522,210 @@
                 }
 
                 photoContainer.insertAdjacentHTML('beforeend', `
-            <div class="row g-2 align-items-end photo-row mb-2">
-                <div class="col-md-6">
-                    <input type="file" name="photos[]" class="form-control-custom" accept="image/*">
-                </div>
-                <div class="col-md-4">
-                    <select name="photo_visibility[]" class="form-select-custom">
-                        <option value="public">Public</option>
-                        <option value="private">Private</option>
-                        <option value="hidden">Hidden</option>
-                    </select>
-                </div>
-                <div class="col-md-2">
-                    <button type="button" class="btn btn-danger btn-sm remove-photo">
-                        Remove
-                    </button>
-                </div>
+        <div class="row g-2 align-items-end photo-row mb-2">
+            <div class="col-md-3">
+                <input type="file" name="photos[]" class="form-control-custom" accept="image/*">
             </div>
-        `);
+            <div class="col-md-3">
+                <select name="photo_visibility[]" class="form-select-custom">
+                    <option value="public">Public</option>
+                    <option value="private">Private</option>
+                    <option value="hidden">Hidden</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="button" class="btn btn-danger btn-sm remove-photo">
+                    Remove
+                </button>
+            </div>
+        </div>
+    `);
 
-                updatePhotoButton();
+                updatePhotoValidation();
+            });
+
+            photoContainer.addEventListener('change', function(e) {
+                if (e.target.matches('input[type="file"]')) {
+                    updatePhotoValidation();
+                }
             });
 
             photoContainer.addEventListener('click', function(e) {
-                if (e.target.classList.contains('remove-photo')) {
+                if (e.target.closest('.remove-photo')) {
                     e.target.closest('.photo-row').remove();
-                    updatePhotoButton();
+                    updatePhotoValidation();
                 }
             });
 
-            function updatePhotoButton() {
-                addPhoto.disabled = photoContainer.querySelectorAll('.photo-row').length >= 3;
-            }
+            // Initial validation
+            updatePhotoValidation();
 
 
-            // Education
+            // ==========================================
+            // EDUCATION
+            // ==========================================
+
             const educationContainer = document.getElementById('educationContainer');
             const addEducation = document.getElementById('addEducation');
 
+            function updateEducationValidation() {
+
+                const educationRows = educationContainer.querySelectorAll('.education-row');
+
+                educationRows.forEach(row => {
+
+                    const inputs = row.querySelectorAll('input');
+
+                    const isComplete = Array.from(inputs).every(input => input.value.trim() !== '');
+
+                    inputs.forEach(input => {
+                        input.required = !isComplete;
+                    });
+                });
+            }
+
+            function updateEducationButton() {
+                addEducation.disabled =
+                    educationContainer.querySelectorAll('.education-row').length >= 5;
+            }
+
             addEducation.addEventListener('click', function() {
 
+                if (educationContainer.querySelectorAll('.education-row').length >= 5) {
+                    alert('Maximum 5 education records allowed.');
+                    return;
+                }
+
                 educationContainer.insertAdjacentHTML('beforeend', `
-            <div class="row g-2 align-items-end education-row mb-2">
-                <div class="col-md-4">
-                    <input type="text" name="institute_name[]" class="form-control-custom"
-                        placeholder="Institute Name">
-                </div>
-                <div class="col-md-3">
-                    <input type="text" name="subject[]" class="form-control-custom"
-                        placeholder="Subject">
-                </div>
-                <div class="col-md-3">
-                    <input type="text" name="result[]" class="form-control-custom"
-                        placeholder="Result">
-                </div>
-                <div class="col-md-2">
-                    <button type="button" class="btn btn-danger btn-sm remove-education">
-                        Remove
-                    </button>
-                </div>
+        <div class="row g-2 align-items-end education-row mb-2">
+
+            <div class="col-md-3">
+                <input type="text" name="institute_name[]" class="form-control-custom"
+                    placeholder="Institute Name">
             </div>
-        `);
+
+            <div class="col-md-3">
+                <input type="text" name="exam_title[]" class="form-control-custom"
+                    placeholder="Exam Title">
+            </div>
+
+            <div class="col-md-2">
+                <input type="text" name="subject[]" class="form-control-custom"
+                    placeholder="Subject">
+            </div>
+
+            <div class="col-md-2">
+                <input type="text" name="result[]" class="form-control-custom"
+                    placeholder="Result">
+            </div>
+
+            <div class="col-md-2">
+                <button type="button" class="btn btn-danger btn-sm remove-education">
+                    Remove
+                </button>
+            </div>
+
+        </div>
+    `);
+
+                updateEducationValidation();
+                updateEducationButton();
             });
 
-            educationContainer.addEventListener('click', function(e) {
-                if (e.target.classList.contains('remove-education')) {
-                    e.target.closest('.education-row').remove();
+            educationContainer.addEventListener('input', function(e) {
+                if (e.target.matches('input')) {
+                    updateEducationValidation();
                 }
             });
 
-        });
+            educationContainer.addEventListener('click', function(e) {
 
-        document.getElementById('religion_id').addEventListener('change', function() {
+                if (e.target.closest('.remove-education')) {
+                    e.target.closest('.education-row').remove();
+                    updateEducationValidation();
+                    updateEducationButton();
+                }
+            });
 
-            let religionId = this.value;
-            let sectDropdown = document.getElementById('sect_id');
+            updateEducationValidation();
+            updateEducationButton();
 
-            sectDropdown.innerHTML = '<option value="">Loading...</option>';
-            sectDropdown.disabled = true;
+            // ==========================================
+            // RELIGION & SECT
+            // ==========================================
 
-            if (!religionId) {
-                sectDropdown.innerHTML = '<option value="">Select Religion First</option>';
-                return;
-            }
+            const religionDropdown = document.getElementById('religion_id');
+            const sectDropdown = document.getElementById('sect_id');
 
-            fetch(`/get-sects/${religionId}`)
-                .then(response => response.json())
-                .then(data => {
+            religionDropdown.addEventListener('change', function() {
 
-                    sectDropdown.innerHTML = '<option value="">Select Sect</option>';
+                const religionId = this.value;
 
-                    data.forEach(sect => {
-                        let option = document.createElement('option');
+                if (!religionId) {
+                    sectDropdown.innerHTML = '';
+                    sectDropdown.appendChild(createOption('', 'Select Religion First'));
+                    sectDropdown.disabled = true;
+                    return;
+                }
 
-                        option.value = sect.id;
-                        option.textContent = sect.name;
+                loadDropdown(
+                    `/get-sects/${religionId}`,
+                    sectDropdown,
+                    'Select Sect',
+                    'Unable to load sects'
+                );
+            });
 
-                        sectDropdown.appendChild(option);
-                    });
 
-                    sectDropdown.disabled = false;
-                })
-                .catch(error => {
-                    sectDropdown.innerHTML = '<option value="">Unable to load sects</option>';
-                    console.error(error);
-                });
-        });
-        document.addEventListener('DOMContentLoaded', function() {
+            // ==========================================
+            // COUNTRY & DIVISION & DISTRICT
+            // ==========================================
 
             const countryDropdown = document.getElementById('country_id');
             const divisionDropdown = document.getElementById('division_id');
             const districtDropdown = document.getElementById('district_id');
 
-            // Country changes: load divisions
             countryDropdown.addEventListener('change', function() {
 
                 const countryId = this.value;
 
-                // Reset division and district
-                divisionDropdown.innerHTML = '<option value="">Select Division</option>';
-                districtDropdown.innerHTML = '<option value="">Select Division First</option>';
+                // Reset dependent dropdowns
+                divisionDropdown.innerHTML = '';
+                divisionDropdown.appendChild(createOption('', 'Select Country First'));
+
+                districtDropdown.innerHTML = '';
+                districtDropdown.appendChild(createOption('', 'Select Division First'));
 
                 divisionDropdown.disabled = true;
                 districtDropdown.disabled = true;
 
-                if (!countryId) {
-                    divisionDropdown.innerHTML = '<option value="">Select Country First</option>';
-                    return;
-                }
+                if (!countryId) return;
 
-                fetch("{{ route('profiles.getDivisions', ':id') }}".replace(':id', countryId))
-                    .then(response => response.json())
-                    .then(data => {
-
-                        divisionDropdown.innerHTML = '<option value="">Select Division</option>';
-
-                        data.forEach(division => {
-                            const option = document.createElement('option');
-                            option.value = division.id;
-                            option.textContent = division.name;
-
-                            divisionDropdown.appendChild(option);
-                        });
-
-                        divisionDropdown.disabled = false;
-                    })
-                    .catch(error => {
-                        divisionDropdown.innerHTML =
-                            '<option value="">Unable to load divisions</option>';
-                        console.error(error);
-                    });
+                loadDropdown(
+                    "{{ route('profiles.getDivisions', ':id') }}".replace(':id', countryId),
+                    divisionDropdown,
+                    'Select Division',
+                    'Unable to load divisions'
+                );
             });
 
 
-            // Division changes: load districts
             divisionDropdown.addEventListener('change', function() {
 
                 const divisionId = this.value;
 
-                districtDropdown.innerHTML = '<option value="">Select District</option>';
+                districtDropdown.innerHTML = '';
+                districtDropdown.appendChild(createOption('', 'Select Division First'));
                 districtDropdown.disabled = true;
 
-                if (!divisionId) {
-                    districtDropdown.innerHTML = '<option value="">Select Division First</option>';
-                    return;
-                }
+                if (!divisionId) return;
 
-                fetch("{{ route('profiles.getDistricts', ':id') }}".replace(':id', divisionId))
-                    .then(response => response.json())
-                    .then(data => {
-
-                        districtDropdown.innerHTML = '<option value="">Select District</option>';
-
-                        data.forEach(district => {
-                            const option = document.createElement('option');
-                            option.value = district.id;
-                            option.textContent = district.name;
-
-                            districtDropdown.appendChild(option);
-                        });
-
-                        districtDropdown.disabled = false;
-                    })
-                    .catch(error => {
-                        districtDropdown.innerHTML =
-                            '<option value="">Unable to load districts</option>';
-                        console.error(error);
-                    });
+                loadDropdown(
+                    "{{ route('profiles.getDistricts', ':id') }}".replace(':id', divisionId),
+                    districtDropdown,
+                    'Select District',
+                    'Unable to load districts'
+                );
             });
 
         });
