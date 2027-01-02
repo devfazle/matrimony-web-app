@@ -11,6 +11,7 @@ class Education extends Model
     protected $fillable = [
         'profile_id',
         'institute_name',
+        'exam_title',
         'subject',
         'result',
     ];

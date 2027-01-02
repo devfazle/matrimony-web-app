@@ -19,6 +19,7 @@ return new class extends Migration
                 ->cascadeOnDelete();
             
             $table->string('institute_name', 255)->nullable();
+            $table->string('exam_title', 255)->nullable();
             $table->string('subject', 255)->nullable();
             $table->string('result', 255)->nullable();
             $table->timestamps();

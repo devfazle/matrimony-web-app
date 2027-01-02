@@ -22,7 +22,7 @@
             </div>
 
             <a href="{{ route('profiles.edit', $profile->id) }}"
-               class="btn btn-primary">
+               class="btn btn-forest-primary">
                 Edit Profile
             </a>
         </div>
@@ -210,7 +210,7 @@
 
                             <div class="mt-2">
                                 <small class="text-muted">
-                                    Visibility: {{ ucfirst($photo->visibility) }}
+                                    Visibility: {{ ucfirst($photo->photo_visibility) }}
                                 </small>
                             </div>
                         </div>
@@ -265,7 +265,7 @@
         <!-- Edit Button -->
         <div class="text-end mb-4">
             <a href="{{ route('profiles.edit', $profile->id) }}"
-               class="btn btn-primary">
+               class="btn btn-forest-primary">
                 Edit My Profile
             </a>
         </div>
